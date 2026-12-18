@@ -8,7 +8,7 @@
     "build": "esbuild src/ha-zigbee-mesh-map.js --bundle --format=esm --target=es2020 --legal-comments=none --outfile=ha-zigbee-mesh-map.js"
   },
   "dependencies": {
-    "d3-drag": "3.0.0",
+    "d3-drag": "3.0.1",
     "d3-force": "3.0.0",
     "d3-hierarchy": "3.1.2",
     "d3-selection": "3.0.0",
