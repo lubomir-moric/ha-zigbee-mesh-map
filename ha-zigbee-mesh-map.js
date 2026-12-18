@@ -2,24 +2,20 @@ var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 
-// node_modules/d3-selection/src/namespaces.js
+// node_modules/d3-selection/dist/d3-selection.mjs
 var xhtml = "http://www.w3.org/1999/xhtml";
-var namespaces_default = {
+var namespaces = {
   svg: "http://www.w3.org/2000/svg",
   xhtml,
   xlink: "http://www.w3.org/1999/xlink",
   xml: "http://www.w3.org/XML/1998/namespace",
   xmlns: "http://www.w3.org/2000/xmlns/"
 };
-
-// node_modules/d3-selection/src/namespace.js
-function namespace_default(name) {
+function namespace(name) {
   var prefix = name += "", i = prefix.indexOf(":");
   if (i >= 0 && (prefix = name.slice(0, i)) !== "xmlns") name = name.slice(i + 1);
-  return namespaces_default.hasOwnProperty(prefix) ? { space: namespaces_default[prefix], local: name } : name;
+  return namespaces.hasOwnProperty(prefix) ? { space: namespaces[prefix], local: name } : name;
 }
-
-// node_modules/d3-selection/src/creator.js
 function creatorInherit(name) {
   return function() {
     var document2 = this.ownerDocument, uri = this.namespaceURI;
@@ -31,26 +27,22 @@ function creatorFixed(fullname) {
     return this.ownerDocument.createElementNS(fullname.space, fullname.local);
   };
 }
-function creator_default(name) {
-  var fullname = namespace_default(name);
+function creator(name) {
+  var fullname = namespace(name);
   return (fullname.local ? creatorFixed : creatorInherit)(fullname);
 }
-
-// node_modules/d3-selection/src/selector.js
 function none() {
 }
-function selector_default(selector) {
-  return selector == null ? none : function() {
-    return this.querySelector(selector);
+function selector(selector2) {
+  return selector2 == null ? none : function() {
+    return this.querySelector(selector2);
   };
 }
-
-// node_modules/d3-selection/src/selection/select.js
-function select_default(select) {
-  if (typeof select !== "function") select = selector_default(select);
+function selection_select(select2) {
+  if (typeof select2 !== "function") select2 = selector(select2);
   for (var groups = this._groups, m2 = groups.length, subgroups = new Array(m2), j = 0; j < m2; ++j) {
     for (var group = groups[j], n = group.length, subgroup = subgroups[j] = new Array(n), node, subnode, i = 0; i < n; ++i) {
-      if ((node = group[i]) && (subnode = select.call(node, node.__data__, i, group))) {
+      if ((node = group[i]) && (subnode = select2.call(node, node.__data__, i, group))) {
         if ("__data__" in node) subnode.__data__ = node.__data__;
         subgroup[i] = subnode;
       }
@@ -58,55 +50,45 @@ function select_default(select) {
   }
   return new Selection(subgroups, this._parents);
 }
-
-// node_modules/d3-selection/src/array.js
-function array(x3) {
-  return x3 == null ? [] : Array.isArray(x3) ? x3 : Array.from(x3);
+function array(x2) {
+  return x2 == null ? [] : Array.isArray(x2) ? x2 : Array.from(x2);
 }
-
-// node_modules/d3-selection/src/selectorAll.js
 function empty() {
   return [];
 }
-function selectorAll_default(selector) {
-  return selector == null ? empty : function() {
-    return this.querySelectorAll(selector);
+function selectorAll(selector2) {
+  return selector2 == null ? empty : function() {
+    return this.querySelectorAll(selector2);
   };
 }
-
-// node_modules/d3-selection/src/selection/selectAll.js
-function arrayAll(select) {
+function arrayAll(select2) {
   return function() {
-    return array(select.apply(this, arguments));
+    return array(select2.apply(this, arguments));
   };
 }
-function selectAll_default(select) {
-  if (typeof select === "function") select = arrayAll(select);
-  else select = selectorAll_default(select);
+function selection_selectAll(select2) {
+  if (typeof select2 === "function") select2 = arrayAll(select2);
+  else select2 = selectorAll(select2);
   for (var groups = this._groups, m2 = groups.length, subgroups = [], parents = [], j = 0; j < m2; ++j) {
     for (var group = groups[j], n = group.length, node, i = 0; i < n; ++i) {
       if (node = group[i]) {
-        subgroups.push(select.call(node, node.__data__, i, group));
+        subgroups.push(select2.call(node, node.__data__, i, group));
         parents.push(node);
       }
     }
   }
   return new Selection(subgroups, parents);
 }
-
-// node_modules/d3-selection/src/matcher.js
-function matcher_default(selector) {
+function matcher(selector2) {
   return function() {
-    return this.matches(selector);
+    return this.matches(selector2);
   };
 }
-function childMatcher(selector) {
+function childMatcher(selector2) {
   return function(node) {
-    return node.matches(selector);
+    return node.matches(selector2);
   };
 }
-
-// node_modules/d3-selection/src/selection/selectChild.js
 var find = Array.prototype.find;
 function childFind(match) {
   return function() {
@@ -116,11 +98,9 @@ function childFind(match) {
 function childFirst() {
   return this.firstElementChild;
 }
-function selectChild_default(match) {
+function selection_selectChild(match) {
   return this.select(match == null ? childFirst : childFind(typeof match === "function" ? match : childMatcher(match)));
 }
-
-// node_modules/d3-selection/src/selection/selectChildren.js
 var filter = Array.prototype.filter;
 function children() {
   return Array.from(this.children);
@@ -130,13 +110,11 @@ function childrenFilter(match) {
     return filter.call(this.children, match);
   };
 }
-function selectChildren_default(match) {
+function selection_selectChildren(match) {
   return this.selectAll(match == null ? children : childrenFilter(typeof match === "function" ? match : childMatcher(match)));
 }
-
-// node_modules/d3-selection/src/selection/filter.js
-function filter_default(match) {
-  if (typeof match !== "function") match = matcher_default(match);
+function selection_filter(match) {
+  if (typeof match !== "function") match = matcher(match);
   for (var groups = this._groups, m2 = groups.length, subgroups = new Array(m2), j = 0; j < m2; ++j) {
     for (var group = groups[j], n = group.length, subgroup = subgroups[j] = [], node, i = 0; i < n; ++i) {
       if ((node = group[i]) && match.call(node, node.__data__, i, group)) {
@@ -146,15 +124,11 @@ function filter_default(match) {
   }
   return new Selection(subgroups, this._parents);
 }
-
-// node_modules/d3-selection/src/selection/sparse.js
-function sparse_default(update) {
+function sparse(update) {
   return new Array(update.length);
 }
-
-// node_modules/d3-selection/src/selection/enter.js
-function enter_default() {
-  return new Selection(this._enter || this._groups.map(sparse_default), this._parents);
+function selection_enter() {
+  return new Selection(this._enter || this._groups.map(sparse), this._parents);
 }
 function EnterNode(parent, datum2) {
   this.ownerDocument = parent.ownerDocument;
@@ -171,22 +145,18 @@ EnterNode.prototype = {
   insertBefore: function(child, next) {
     return this._parent.insertBefore(child, next);
   },
-  querySelector: function(selector) {
-    return this._parent.querySelector(selector);
+  querySelector: function(selector2) {
+    return this._parent.querySelector(selector2);
   },
-  querySelectorAll: function(selector) {
-    return this._parent.querySelectorAll(selector);
+  querySelectorAll: function(selector2) {
+    return this._parent.querySelectorAll(selector2);
   }
 };
-
-// node_modules/d3-selection/src/constant.js
-function constant_default(x3) {
+function constant(x2) {
   return function() {
-    return x3;
+    return x2;
   };
 }
-
-// node_modules/d3-selection/src/selection/data.js
 function bindIndex(parent, group, enter, update, exit, data) {
   var i = 0, node, groupLength = group.length, dataLength = data.length;
   for (; i < dataLength; ++i) {
@@ -234,10 +204,10 @@ function bindKey(parent, group, enter, update, exit, data, key) {
 function datum(node) {
   return node.__data__;
 }
-function data_default(value, key) {
+function selection_data(value, key) {
   if (!arguments.length) return Array.from(this, datum);
   var bind = key ? bindKey : bindIndex, parents = this._parents, groups = this._groups;
-  if (typeof value !== "function") value = constant_default(value);
+  if (typeof value !== "function") value = constant(value);
   for (var m2 = groups.length, update = new Array(m2), enter = new Array(m2), exit = new Array(m2), j = 0; j < m2; ++j) {
     var parent = parents[j], group = groups[j], groupLength = group.length, data = arraylike(value.call(parent, parent && parent.__data__, j, parents)), dataLength = data.length, enterGroup = enter[j] = new Array(dataLength), updateGroup = update[j] = new Array(dataLength), exitGroup = exit[j] = new Array(groupLength);
     bind(parent, group, enterGroup, updateGroup, exitGroup, data, key);
@@ -257,14 +227,10 @@ function data_default(value, key) {
 function arraylike(data) {
   return typeof data === "object" && "length" in data ? data : Array.from(data);
 }
-
-// node_modules/d3-selection/src/selection/exit.js
-function exit_default() {
-  return new Selection(this._exit || this._groups.map(sparse_default), this._parents);
+function selection_exit() {
+  return new Selection(this._exit || this._groups.map(sparse), this._parents);
 }
-
-// node_modules/d3-selection/src/selection/join.js
-function join_default(onenter, onupdate, onexit) {
+function selection_join(onenter, onupdate, onexit) {
   var enter = this.enter(), update = this, exit = this.exit();
   if (typeof onenter === "function") {
     enter = onenter(enter);
@@ -280,9 +246,7 @@ function join_default(onenter, onupdate, onexit) {
   else onexit(exit);
   return enter && update ? enter.merge(update).order() : update;
 }
-
-// node_modules/d3-selection/src/selection/merge.js
-function merge_default(context) {
+function selection_merge(context) {
   var selection2 = context.selection ? context.selection() : context;
   for (var groups0 = this._groups, groups1 = selection2._groups, m0 = groups0.length, m1 = groups1.length, m2 = Math.min(m0, m1), merges = new Array(m0), j = 0; j < m2; ++j) {
     for (var group0 = groups0[j], group1 = groups1[j], n = group0.length, merge = merges[j] = new Array(n), node, i = 0; i < n; ++i) {
@@ -296,9 +260,7 @@ function merge_default(context) {
   }
   return new Selection(merges, this._parents);
 }
-
-// node_modules/d3-selection/src/selection/order.js
-function order_default() {
+function selection_order() {
   for (var groups = this._groups, j = -1, m2 = groups.length; ++j < m2; ) {
     for (var group = groups[j], i = group.length - 1, next = group[i], node; --i >= 0; ) {
       if (node = group[i]) {
@@ -309,9 +271,7 @@ function order_default() {
   }
   return this;
 }
-
-// node_modules/d3-selection/src/selection/sort.js
-function sort_default(compare) {
+function selection_sort(compare) {
   if (!compare) compare = ascending;
   function compareNode(a2, b) {
     return a2 && b ? compare(a2.__data__, b.__data__) : !a2 - !b;
@@ -329,22 +289,16 @@ function sort_default(compare) {
 function ascending(a2, b) {
   return a2 < b ? -1 : a2 > b ? 1 : a2 >= b ? 0 : NaN;
 }
-
-// node_modules/d3-selection/src/selection/call.js
-function call_default() {
+function selection_call() {
   var callback = arguments[0];
   arguments[0] = this;
   callback.apply(null, arguments);
   return this;
 }
-
-// node_modules/d3-selection/src/selection/nodes.js
-function nodes_default() {
+function selection_nodes() {
   return Array.from(this);
 }
-
-// node_modules/d3-selection/src/selection/node.js
-function node_default() {
+function selection_node() {
   for (var groups = this._groups, j = 0, m2 = groups.length; j < m2; ++j) {
     for (var group = groups[j], i = 0, n = group.length; i < n; ++i) {
       var node = group[i];
@@ -353,21 +307,15 @@ function node_default() {
   }
   return null;
 }
-
-// node_modules/d3-selection/src/selection/size.js
-function size_default() {
+function selection_size() {
   let size = 0;
   for (const node of this) ++size;
   return size;
 }
-
-// node_modules/d3-selection/src/selection/empty.js
-function empty_default() {
+function selection_empty() {
   return !this.node();
 }
-
-// node_modules/d3-selection/src/selection/each.js
-function each_default(callback) {
+function selection_each(callback) {
   for (var groups = this._groups, j = 0, m2 = groups.length; j < m2; ++j) {
     for (var group = groups[j], i = 0, n = group.length, node; i < n; ++i) {
       if (node = group[i]) callback.call(node, node.__data__, i, group);
@@ -375,8 +323,6 @@ function each_default(callback) {
   }
   return this;
 }
-
-// node_modules/d3-selection/src/selection/attr.js
 function attrRemove(name) {
   return function() {
     this.removeAttribute(name);
@@ -411,21 +357,17 @@ function attrFunctionNS(fullname, value) {
     else this.setAttributeNS(fullname.space, fullname.local, v);
   };
 }
-function attr_default(name, value) {
-  var fullname = namespace_default(name);
+function selection_attr(name, value) {
+  var fullname = namespace(name);
   if (arguments.length < 2) {
     var node = this.node();
     return fullname.local ? node.getAttributeNS(fullname.space, fullname.local) : node.getAttribute(fullname);
   }
   return this.each((value == null ? fullname.local ? attrRemoveNS : attrRemove : typeof value === "function" ? fullname.local ? attrFunctionNS : attrFunction : fullname.local ? attrConstantNS : attrConstant)(fullname, value));
 }
-
-// node_modules/d3-selection/src/window.js
-function window_default(node) {
+function defaultView(node) {
   return node.ownerDocument && node.ownerDocument.defaultView || node.document && node || node.defaultView;
 }
-
-// node_modules/d3-selection/src/selection/style.js
 function styleRemove(name) {
   return function() {
     this.style.removeProperty(name);
@@ -443,14 +385,12 @@ function styleFunction(name, value, priority) {
     else this.style.setProperty(name, v, priority);
   };
 }
-function style_default(name, value, priority) {
+function selection_style(name, value, priority) {
   return arguments.length > 1 ? this.each((value == null ? styleRemove : typeof value === "function" ? styleFunction : styleConstant)(name, value, priority == null ? "" : priority)) : styleValue(this.node(), name);
 }
 function styleValue(node, name) {
-  return node.style.getPropertyValue(name) || window_default(node).getComputedStyle(node, null).getPropertyValue(name);
+  return node.style.getPropertyValue(name) || defaultView(node).getComputedStyle(node, null).getPropertyValue(name);
 }
-
-// node_modules/d3-selection/src/selection/property.js
 function propertyRemove(name) {
   return function() {
     delete this[name];
@@ -468,11 +408,9 @@ function propertyFunction(name, value) {
     else this[name] = v;
   };
 }
-function property_default(name, value) {
+function selection_property(name, value) {
   return arguments.length > 1 ? this.each((value == null ? propertyRemove : typeof value === "function" ? propertyFunction : propertyConstant)(name, value)) : this.node()[name];
 }
-
-// node_modules/d3-selection/src/selection/classed.js
 function classArray(string2) {
   return string2.trim().split(/^|\s+/);
 }
@@ -525,7 +463,7 @@ function classedFunction(names, value) {
     (value.apply(this, arguments) ? classedAdd : classedRemove)(this, names);
   };
 }
-function classed_default(name, value) {
+function selection_classed(name, value) {
   var names = classArray(name + "");
   if (arguments.length < 2) {
     var list = classList(this.node()), i = -1, n = names.length;
@@ -534,8 +472,6 @@ function classed_default(name, value) {
   }
   return this.each((typeof value === "function" ? classedFunction : value ? classedTrue : classedFalse)(names, value));
 }
-
-// node_modules/d3-selection/src/selection/text.js
 function textRemove() {
   this.textContent = "";
 }
@@ -550,11 +486,9 @@ function textFunction(value) {
     this.textContent = v == null ? "" : v;
   };
 }
-function text_default(value) {
+function selection_text(value) {
   return arguments.length ? this.each(value == null ? textRemove : (typeof value === "function" ? textFunction : textConstant)(value)) : this.node().textContent;
 }
-
-// node_modules/d3-selection/src/selection/html.js
 function htmlRemove() {
   this.innerHTML = "";
 }
@@ -569,55 +503,43 @@ function htmlFunction(value) {
     this.innerHTML = v == null ? "" : v;
   };
 }
-function html_default(value) {
+function selection_html(value) {
   return arguments.length ? this.each(value == null ? htmlRemove : (typeof value === "function" ? htmlFunction : htmlConstant)(value)) : this.node().innerHTML;
 }
-
-// node_modules/d3-selection/src/selection/raise.js
 function raise() {
   if (this.nextSibling) this.parentNode.appendChild(this);
 }
-function raise_default() {
+function selection_raise() {
   return this.each(raise);
 }
-
-// node_modules/d3-selection/src/selection/lower.js
 function lower() {
   if (this.previousSibling) this.parentNode.insertBefore(this, this.parentNode.firstChild);
 }
-function lower_default() {
+function selection_lower() {
   return this.each(lower);
 }
-
-// node_modules/d3-selection/src/selection/append.js
-function append_default(name) {
-  var create2 = typeof name === "function" ? name : creator_default(name);
+function selection_append(name) {
+  var create2 = typeof name === "function" ? name : creator(name);
   return this.select(function() {
     return this.appendChild(create2.apply(this, arguments));
   });
 }
-
-// node_modules/d3-selection/src/selection/insert.js
 function constantNull() {
   return null;
 }
-function insert_default(name, before) {
-  var create2 = typeof name === "function" ? name : creator_default(name), select = before == null ? constantNull : typeof before === "function" ? before : selector_default(before);
+function selection_insert(name, before) {
+  var create2 = typeof name === "function" ? name : creator(name), select2 = before == null ? constantNull : typeof before === "function" ? before : selector(before);
   return this.select(function() {
-    return this.insertBefore(create2.apply(this, arguments), select.apply(this, arguments) || null);
+    return this.insertBefore(create2.apply(this, arguments), select2.apply(this, arguments) || null);
   });
 }
-
-// node_modules/d3-selection/src/selection/remove.js
 function remove() {
   var parent = this.parentNode;
   if (parent) parent.removeChild(this);
 }
-function remove_default() {
+function selection_remove() {
   return this.each(remove);
 }
-
-// node_modules/d3-selection/src/selection/clone.js
 function selection_cloneShallow() {
   var clone = this.cloneNode(false), parent = this.parentNode;
   return parent ? parent.insertBefore(clone, this.nextSibling) : clone;
@@ -626,16 +548,12 @@ function selection_cloneDeep() {
   var clone = this.cloneNode(true), parent = this.parentNode;
   return parent ? parent.insertBefore(clone, this.nextSibling) : clone;
 }
-function clone_default(deep) {
+function selection_clone(deep) {
   return this.select(deep ? selection_cloneDeep : selection_cloneShallow);
 }
-
-// node_modules/d3-selection/src/selection/datum.js
-function datum_default(value) {
+function selection_datum(value) {
   return arguments.length ? this.property("__data__", value) : this.node().__data__;
 }
-
-// node_modules/d3-selection/src/selection/on.js
 function contextListener(listener) {
   return function(event) {
     listener.call(this, event, this.__data__);
@@ -680,7 +598,7 @@ function onAdd(typename, value, options) {
     else on.push(o);
   };
 }
-function on_default(typename, value, options) {
+function selection_on(typename, value, options) {
   var typenames = parseTypenames(typename + ""), i, n = typenames.length, t;
   if (arguments.length < 2) {
     var on = this.node().__on;
@@ -697,10 +615,8 @@ function on_default(typename, value, options) {
   for (i = 0; i < n; ++i) this.each(on(typenames[i], value, options));
   return this;
 }
-
-// node_modules/d3-selection/src/selection/dispatch.js
 function dispatchEvent(node, type, params) {
-  var window2 = window_default(node), event = window2.CustomEvent;
+  var window2 = defaultView(node), event = window2.CustomEvent;
   if (typeof event === "function") {
     event = new event(type, params);
   } else {
@@ -720,20 +636,16 @@ function dispatchFunction(type, params) {
     return dispatchEvent(this, type, params.apply(this, arguments));
   };
 }
-function dispatch_default(type, params) {
+function selection_dispatch(type, params) {
   return this.each((typeof params === "function" ? dispatchFunction : dispatchConstant)(type, params));
 }
-
-// node_modules/d3-selection/src/selection/iterator.js
-function* iterator_default() {
+function* selection_iterator() {
   for (var groups = this._groups, j = 0, m2 = groups.length; j < m2; ++j) {
     for (var group = groups[j], i = 0, n = group.length, node; i < n; ++i) {
       if (node = group[i]) yield node;
     }
   }
 }
-
-// node_modules/d3-selection/src/selection/index.js
 var root = [null];
 function Selection(groups, parents) {
   this._groups = groups;
@@ -747,59 +659,76 @@ function selection_selection() {
 }
 Selection.prototype = selection.prototype = {
   constructor: Selection,
-  select: select_default,
-  selectAll: selectAll_default,
-  selectChild: selectChild_default,
-  selectChildren: selectChildren_default,
-  filter: filter_default,
-  data: data_default,
-  enter: enter_default,
-  exit: exit_default,
-  join: join_default,
-  merge: merge_default,
+  select: selection_select,
+  selectAll: selection_selectAll,
+  selectChild: selection_selectChild,
+  selectChildren: selection_selectChildren,
+  filter: selection_filter,
+  data: selection_data,
+  enter: selection_enter,
+  exit: selection_exit,
+  join: selection_join,
+  merge: selection_merge,
   selection: selection_selection,
-  order: order_default,
-  sort: sort_default,
-  call: call_default,
-  nodes: nodes_default,
-  node: node_default,
-  size: size_default,
-  empty: empty_default,
-  each: each_default,
-  attr: attr_default,
-  style: style_default,
-  property: property_default,
-  classed: classed_default,
-  text: text_default,
-  html: html_default,
-  raise: raise_default,
-  lower: lower_default,
-  append: append_default,
-  insert: insert_default,
-  remove: remove_default,
-  clone: clone_default,
-  datum: datum_default,
-  on: on_default,
-  dispatch: dispatch_default,
-  [Symbol.iterator]: iterator_default
+  order: selection_order,
+  sort: selection_sort,
+  call: selection_call,
+  nodes: selection_nodes,
+  node: selection_node,
+  size: selection_size,
+  empty: selection_empty,
+  each: selection_each,
+  attr: selection_attr,
+  style: selection_style,
+  property: selection_property,
+  classed: selection_classed,
+  text: selection_text,
+  html: selection_html,
+  raise: selection_raise,
+  lower: selection_lower,
+  append: selection_append,
+  insert: selection_insert,
+  remove: selection_remove,
+  clone: selection_clone,
+  datum: selection_datum,
+  on: selection_on,
+  dispatch: selection_dispatch,
+  [Symbol.iterator]: selection_iterator
 };
-var selection_default = selection;
-
-// node_modules/d3-selection/src/select.js
-function select_default2(selector) {
-  return typeof selector === "string" ? new Selection([[document.querySelector(selector)]], [document.documentElement]) : new Selection([[selector]], root);
+function select(selector2) {
+  return typeof selector2 === "string" ? new Selection([[document.querySelector(selector2)]], [document.documentElement]) : new Selection([[selector2]], root);
 }
-
-// node_modules/d3-selection/src/sourceEvent.js
-function sourceEvent_default(event) {
-  let sourceEvent;
-  while (sourceEvent = event.sourceEvent) event = sourceEvent;
+var nextId = 0;
+function local() {
+  return new Local();
+}
+function Local() {
+  this._ = "@" + (++nextId).toString(36);
+}
+Local.prototype = local.prototype = {
+  constructor: Local,
+  get: function(node) {
+    var id2 = this._;
+    while (!(id2 in node)) if (!(node = node.parentNode)) return;
+    return node[id2];
+  },
+  set: function(node, value) {
+    return node[this._] = value;
+  },
+  remove: function(node) {
+    return this._ in node && delete node[this._];
+  },
+  toString: function() {
+    return this._;
+  }
+};
+function sourceEvent(event) {
+  let sourceEvent2;
+  while (sourceEvent2 = event.sourceEvent) event = sourceEvent2;
   return event;
 }
-
-// node_modules/d3-selection/src/pointer.js
-function pointer_default(event, node) {
-  event = sourceEvent_default(event);
+function pointer(event, node) {
+  event = sourceEvent(event);
   if (node === void 0) node = event.currentTarget;
   if (node) {
     var svg = node.ownerSVGElement || node;
@@ -886,31 +815,29 @@ function set(type, name, callback) {
   return type;
 }
 
-// node_modules/d3-drag/src/noevent.js
+// node_modules/d3-drag/dist/d3-drag.mjs
 var nonpassive = { passive: false };
 var nonpassivecapture = { capture: true, passive: false };
 function nopropagation(event) {
   event.stopImmediatePropagation();
 }
-function noevent_default(event) {
+function noevent(event) {
   event.preventDefault();
   event.stopImmediatePropagation();
 }
-
-// node_modules/d3-drag/src/nodrag.js
-function nodrag_default(view) {
-  var root2 = view.document.documentElement, selection2 = select_default2(view).on("dragstart.drag", noevent_default, nonpassivecapture);
+function nodrag(view) {
+  var root2 = view.document.documentElement, selection2 = select(view).on("dragstart.drag", noevent, nonpassivecapture);
   if ("onselectstart" in root2) {
-    selection2.on("selectstart.drag", noevent_default, nonpassivecapture);
+    selection2.on("selectstart.drag", noevent, nonpassivecapture);
   } else {
     root2.__noselect = root2.style.MozUserSelect;
     root2.style.MozUserSelect = "none";
   }
 }
 function yesdrag(view, noclick) {
-  var root2 = view.document.documentElement, selection2 = select_default2(view).on("dragstart.drag", null);
+  var root2 = view.document.documentElement, selection2 = select(view).on("dragstart.drag", null);
   if (noclick) {
-    selection2.on("click.drag", noevent_default, nonpassivecapture);
+    selection2.on("click.drag", noevent, nonpassivecapture);
     setTimeout(function() {
       selection2.on("click.drag", null);
     }, 0);
@@ -922,32 +849,28 @@ function yesdrag(view, noclick) {
     delete root2.__noselect;
   }
 }
-
-// node_modules/d3-drag/src/constant.js
-var constant_default2 = (x3) => () => x3;
-
-// node_modules/d3-drag/src/event.js
+var constant2 = (x2) => () => x2;
 function DragEvent(type, {
-  sourceEvent,
+  sourceEvent: sourceEvent2,
   subject,
   target,
   identifier,
   active,
-  x: x3,
-  y: y3,
+  x: x2,
+  y: y2,
   dx,
   dy,
   dispatch: dispatch2
 }) {
   Object.defineProperties(this, {
     type: { value: type, enumerable: true, configurable: true },
-    sourceEvent: { value: sourceEvent, enumerable: true, configurable: true },
+    sourceEvent: { value: sourceEvent2, enumerable: true, configurable: true },
     subject: { value: subject, enumerable: true, configurable: true },
     target: { value: target, enumerable: true, configurable: true },
     identifier: { value: identifier, enumerable: true, configurable: true },
     active: { value: active, enumerable: true, configurable: true },
-    x: { value: x3, enumerable: true, configurable: true },
-    y: { value: y3, enumerable: true, configurable: true },
+    x: { value: x2, enumerable: true, configurable: true },
+    y: { value: y2, enumerable: true, configurable: true },
     dx: { value: dx, enumerable: true, configurable: true },
     dy: { value: dy, enumerable: true, configurable: true },
     _: { value: dispatch2 }
@@ -957,8 +880,6 @@ DragEvent.prototype.on = function() {
   var value = this._.on.apply(this._, arguments);
   return value === this._ ? this : value;
 };
-
-// node_modules/d3-drag/src/drag.js
 function defaultFilter(event) {
   return !event.ctrlKey && !event.button;
 }
@@ -971,17 +892,17 @@ function defaultSubject(event, d) {
 function defaultTouchable() {
   return navigator.maxTouchPoints || "ontouchstart" in this;
 }
-function drag_default() {
+function drag() {
   var filter2 = defaultFilter, container = defaultContainer, subject = defaultSubject, touchable = defaultTouchable, gestures = {}, listeners = dispatch("start", "drag", "end"), active = 0, mousedownx, mousedowny, mousemoving, touchending, clickDistance2 = 0;
-  function drag(selection2) {
+  function drag2(selection2) {
     selection2.on("mousedown.drag", mousedowned).filter(touchable).on("touchstart.drag", touchstarted).on("touchmove.drag", touchmoved, nonpassive).on("touchend.drag touchcancel.drag", touchended).style("touch-action", "none").style("-webkit-tap-highlight-color", "rgba(0,0,0,0)");
   }
   function mousedowned(event, d) {
     if (touchending || !filter2.call(this, event, d)) return;
     var gesture = beforestart(this, container.call(this, event, d), event, d, "mouse");
     if (!gesture) return;
-    select_default2(event.view).on("mousemove.drag", mousemoved, nonpassivecapture).on("mouseup.drag", mouseupped, nonpassivecapture);
-    nodrag_default(event.view);
+    select(event.view).on("mousemove.drag", mousemoved, nonpassivecapture).on("mouseup.drag", mouseupped, nonpassivecapture);
+    nodrag(event.view);
     nopropagation(event);
     mousemoving = false;
     mousedownx = event.clientX;
@@ -989,7 +910,7 @@ function drag_default() {
     gesture("start", event);
   }
   function mousemoved(event) {
-    noevent_default(event);
+    noevent(event);
     if (!mousemoving) {
       var dx = event.clientX - mousedownx, dy = event.clientY - mousedowny;
       mousemoving = dx * dx + dy * dy > clickDistance2;
@@ -997,9 +918,9 @@ function drag_default() {
     gestures.mouse("drag", event);
   }
   function mouseupped(event) {
-    select_default2(event.view).on("mousemove.drag mouseup.drag", null);
+    select(event.view).on("mousemove.drag mouseup.drag", null);
     yesdrag(event.view, mousemoving);
-    noevent_default(event);
+    noevent(event);
     gestures.mouse("end", event);
   }
   function touchstarted(event, d) {
@@ -1016,7 +937,7 @@ function drag_default() {
     var touches = event.changedTouches, n = touches.length, i, gesture;
     for (i = 0; i < n; ++i) {
       if (gesture = gestures[touches[i].identifier]) {
-        noevent_default(event);
+        noevent(event);
         gesture("drag", event, touches[i]);
       }
     }
@@ -1035,10 +956,10 @@ function drag_default() {
     }
   }
   function beforestart(that, container2, event, d, identifier, touch) {
-    var dispatch2 = listeners.copy(), p = pointer_default(touch || event, container2), dx, dy, s;
+    var dispatch2 = listeners.copy(), p = pointer(touch || event, container2), dx, dy, s;
     if ((s = subject.call(that, new DragEvent("beforestart", {
       sourceEvent: event,
-      target: drag,
+      target: drag2,
       identifier,
       active,
       x: p[0],
@@ -1059,7 +980,7 @@ function drag_default() {
           delete gestures[identifier], --active;
         // falls through
         case "drag":
-          p = pointer_default(touch2 || event2, container2), n = active;
+          p = pointer(touch2 || event2, container2), n = active;
           break;
       }
       dispatch2.call(
@@ -1068,7 +989,7 @@ function drag_default() {
         new DragEvent(type, {
           sourceEvent: event2,
           subject: s,
-          target: drag,
+          target: drag2,
           identifier,
           active: n,
           x: p[0] + dx,
@@ -1081,26 +1002,26 @@ function drag_default() {
       );
     };
   }
-  drag.filter = function(_) {
-    return arguments.length ? (filter2 = typeof _ === "function" ? _ : constant_default2(!!_), drag) : filter2;
+  drag2.filter = function(_) {
+    return arguments.length ? (filter2 = typeof _ === "function" ? _ : constant2(!!_), drag2) : filter2;
   };
-  drag.container = function(_) {
-    return arguments.length ? (container = typeof _ === "function" ? _ : constant_default2(_), drag) : container;
+  drag2.container = function(_) {
+    return arguments.length ? (container = typeof _ === "function" ? _ : constant2(_), drag2) : container;
   };
-  drag.subject = function(_) {
-    return arguments.length ? (subject = typeof _ === "function" ? _ : constant_default2(_), drag) : subject;
+  drag2.subject = function(_) {
+    return arguments.length ? (subject = typeof _ === "function" ? _ : constant2(_), drag2) : subject;
   };
-  drag.touchable = function(_) {
-    return arguments.length ? (touchable = typeof _ === "function" ? _ : constant_default2(!!_), drag) : touchable;
+  drag2.touchable = function(_) {
+    return arguments.length ? (touchable = typeof _ === "function" ? _ : constant2(!!_), drag2) : touchable;
   };
-  drag.on = function() {
+  drag2.on = function() {
     var value = listeners.on.apply(listeners, arguments);
-    return value === listeners ? drag : value;
+    return value === listeners ? drag2 : value;
   };
-  drag.clickDistance = function(_) {
-    return arguments.length ? (clickDistance2 = (_ = +_) * _, drag) : Math.sqrt(clickDistance2);
+  drag2.clickDistance = function(_) {
+    return arguments.length ? (clickDistance2 = (_ = +_) * _, drag2) : Math.sqrt(clickDistance2);
   };
-  return drag;
+  return drag2;
 }
 
 // node_modules/d3-color/dist/d3-color.mjs
@@ -1462,13 +1383,13 @@ function labConvert(o) {
   if (o instanceof Lab) return new Lab(o.l, o.a, o.b, o.opacity);
   if (o instanceof Hcl) return hcl2lab(o);
   if (!(o instanceof Rgb)) o = rgbConvert(o);
-  var r = rgb2lrgb(o.r), g = rgb2lrgb(o.g), b = rgb2lrgb(o.b), y3 = xyz2lab((0.2225045 * r + 0.7168786 * g + 0.0606169 * b) / Yn), x3, z;
-  if (r === g && g === b) x3 = z = y3;
+  var r = rgb2lrgb(o.r), g = rgb2lrgb(o.g), b = rgb2lrgb(o.b), y2 = xyz2lab((0.2225045 * r + 0.7168786 * g + 0.0606169 * b) / Yn), x2, z;
+  if (r === g && g === b) x2 = z = y2;
   else {
-    x3 = xyz2lab((0.4360747 * r + 0.3850649 * g + 0.1430804 * b) / Xn);
+    x2 = xyz2lab((0.4360747 * r + 0.3850649 * g + 0.1430804 * b) / Xn);
     z = xyz2lab((0.0139322 * r + 0.0971045 * g + 0.7141733 * b) / Zn);
   }
-  return new Lab(116 * y3 - 16, 500 * (x3 - y3), 200 * (y3 - z), o.opacity);
+  return new Lab(116 * y2 - 16, 500 * (x2 - y2), 200 * (y2 - z), o.opacity);
 }
 function lab(l, a2, b, opacity) {
   return arguments.length === 1 ? labConvert(l) : new Lab(l, a2, b, opacity == null ? 1 : opacity);
@@ -1487,14 +1408,14 @@ define(Lab, lab, extend(Color, {
     return new Lab(this.l - K * (k == null ? 1 : k), this.a, this.b, this.opacity);
   },
   rgb() {
-    var y3 = (this.l + 16) / 116, x3 = isNaN(this.a) ? y3 : y3 + this.a / 500, z = isNaN(this.b) ? y3 : y3 - this.b / 200;
-    x3 = Xn * lab2xyz(x3);
-    y3 = Yn * lab2xyz(y3);
+    var y2 = (this.l + 16) / 116, x2 = isNaN(this.a) ? y2 : y2 + this.a / 500, z = isNaN(this.b) ? y2 : y2 - this.b / 200;
+    x2 = Xn * lab2xyz(x2);
+    y2 = Yn * lab2xyz(y2);
     z = Zn * lab2xyz(z);
     return new Rgb(
-      lrgb2rgb(3.1338561 * x3 - 1.6168667 * y3 - 0.4906146 * z),
-      lrgb2rgb(-0.9787684 * x3 + 1.9161415 * y3 + 0.033454 * z),
-      lrgb2rgb(0.0719453 * x3 - 0.2289914 * y3 + 1.4052427 * z),
+      lrgb2rgb(3.1338561 * x2 - 1.6168667 * y2 - 0.4906146 * z),
+      lrgb2rgb(-0.9787684 * x2 + 1.9161415 * y2 + 0.033454 * z),
+      lrgb2rgb(0.0719453 * x2 - 0.2289914 * y2 + 1.4052427 * z),
       this.opacity
     );
   }
@@ -1505,11 +1426,11 @@ function xyz2lab(t) {
 function lab2xyz(t) {
   return t > t1 ? t * t * t : t2 * (t - t0);
 }
-function lrgb2rgb(x3) {
-  return 255 * (x3 <= 31308e-7 ? 12.92 * x3 : 1.055 * Math.pow(x3, 1 / 2.4) - 0.055);
+function lrgb2rgb(x2) {
+  return 255 * (x2 <= 31308e-7 ? 12.92 * x2 : 1.055 * Math.pow(x2, 1 / 2.4) - 0.055);
 }
-function rgb2lrgb(x3) {
-  return (x3 /= 255) <= 0.04045 ? x3 / 12.92 : Math.pow((x3 + 0.055) / 1.055, 2.4);
+function rgb2lrgb(x2) {
+  return (x2 /= 255) <= 0.04045 ? x2 / 12.92 : Math.pow((x2 + 0.055) / 1.055, 2.4);
 }
 function hclConvert(o) {
   if (o instanceof Hcl) return new Hcl(o.h, o.c, o.l, o.opacity);
@@ -1605,32 +1526,32 @@ function basisClosed(values) {
     return basis((t - i / n) * n, v0, v1, v2, v3);
   };
 }
-var constant = (x3) => () => x3;
+var constant3 = (x2) => () => x2;
 function linear(a2, d) {
   return function(t) {
     return a2 + t * d;
   };
 }
-function exponential(a2, b, y3) {
-  return a2 = Math.pow(a2, y3), b = Math.pow(b, y3) - a2, y3 = 1 / y3, function(t) {
-    return Math.pow(a2 + t * b, y3);
+function exponential(a2, b, y2) {
+  return a2 = Math.pow(a2, y2), b = Math.pow(b, y2) - a2, y2 = 1 / y2, function(t) {
+    return Math.pow(a2 + t * b, y2);
   };
 }
 function hue$1(a2, b) {
   var d = b - a2;
-  return d ? linear(a2, d > 180 || d < -180 ? d - 360 * Math.round(d / 360) : d) : constant(isNaN(a2) ? b : a2);
+  return d ? linear(a2, d > 180 || d < -180 ? d - 360 * Math.round(d / 360) : d) : constant3(isNaN(a2) ? b : a2);
 }
-function gamma(y3) {
-  return (y3 = +y3) === 1 ? nogamma : function(a2, b) {
-    return b - a2 ? exponential(a2, b, y3) : constant(isNaN(a2) ? b : a2);
+function gamma(y2) {
+  return (y2 = +y2) === 1 ? nogamma : function(a2, b) {
+    return b - a2 ? exponential(a2, b, y2) : constant3(isNaN(a2) ? b : a2);
   };
 }
 function nogamma(a2, b) {
   var d = b - a2;
-  return d ? linear(a2, d) : constant(isNaN(a2) ? b : a2);
+  return d ? linear(a2, d) : constant3(isNaN(a2) ? b : a2);
 }
-var rgb2 = function rgbGamma(y3) {
-  var color2 = gamma(y3);
+var rgb2 = (function rgbGamma(y2) {
+  var color2 = gamma(y2);
   function rgb3(start2, end) {
     var r = color2((start2 = rgb(start2)).r, (end = rgb(end)).r), g = color2(start2.g, end.g), b = color2(start2.b, end.b), opacity = nogamma(start2.opacity, end.opacity);
     return function(t) {
@@ -1643,7 +1564,7 @@ var rgb2 = function rgbGamma(y3) {
   }
   rgb3.gamma = rgbGamma;
   return rgb3;
-}(1);
+})(1);
 function rgbSpline(spline) {
   return function(colors) {
     var n = colors.length, r = new Array(n), g = new Array(n), b = new Array(n), i, color2;
@@ -1803,16 +1724,16 @@ function interpolateTransform(parse, pxComma, pxParen, degParen) {
 var interpolateTransformCss = interpolateTransform(parseCss, "px, ", "px)", "deg)");
 var interpolateTransformSvg = interpolateTransform(parseSvg, ", ", ")", ")");
 var epsilon2 = 1e-12;
-function cosh(x3) {
-  return ((x3 = Math.exp(x3)) + 1 / x3) / 2;
+function cosh(x2) {
+  return ((x2 = Math.exp(x2)) + 1 / x2) / 2;
 }
-function sinh(x3) {
-  return ((x3 = Math.exp(x3)) - 1 / x3) / 2;
+function sinh(x2) {
+  return ((x2 = Math.exp(x2)) - 1 / x2) / 2;
 }
-function tanh(x3) {
-  return ((x3 = Math.exp(2 * x3)) - 1) / (x3 + 1);
+function tanh(x2) {
+  return ((x2 = Math.exp(2 * x2)) - 1) / (x2 + 1);
 }
-var zoom = function zoomRho(rho, rho2, rho4) {
+var zoom = (function zoomRho(rho, rho2, rho4) {
   function zoom2(p0, p1) {
     var ux0 = p0[0], uy0 = p0[1], w0 = p0[2], ux1 = p1[0], uy1 = p1[1], w1 = p1[2], dx = ux1 - ux0, dy = uy1 - uy0, d2 = dx * dx + dy * dy, i, S;
     if (d2 < epsilon2) {
@@ -1844,7 +1765,7 @@ var zoom = function zoomRho(rho, rho2, rho4) {
     return zoomRho(_1, _2, _4);
   };
   return zoom2;
-}(Math.SQRT2, 2, 4);
+})(Math.SQRT2, 2, 4);
 function hsl2(hue) {
   return function(start2, end) {
     var h = hue((start2 = hsl(start2)).h, (end = hsl(end)).h), s = nogamma(start2.s, end.s), l = nogamma(start2.l, end.l), opacity = nogamma(start2.opacity, end.opacity);
@@ -1874,21 +1795,21 @@ function hcl2(hue) {
 var hcl_default = hcl2(hue$1);
 var hclLong = hcl2(nogamma);
 function cubehelix2(hue) {
-  return function cubehelixGamma(y3) {
-    y3 = +y3;
+  return (function cubehelixGamma(y2) {
+    y2 = +y2;
     function cubehelix3(start2, end) {
       var h = hue((start2 = cubehelix(start2)).h, (end = cubehelix(end)).h), s = nogamma(start2.s, end.s), l = nogamma(start2.l, end.l), opacity = nogamma(start2.opacity, end.opacity);
       return function(t) {
         start2.h = h(t);
         start2.s = s(t);
-        start2.l = l(Math.pow(t, y3));
+        start2.l = l(Math.pow(t, y2));
         start2.opacity = opacity(t);
         return start2 + "";
       };
     }
     cubehelix3.gamma = cubehelixGamma;
     return cubehelix3;
-  }(1);
+  })(1);
 }
 var cubehelix_default = cubehelix2(hue$1);
 var cubehelixLong = cubehelix2(nogamma);
@@ -2009,34 +1930,34 @@ function cubicInOut(t) {
   return ((t *= 2) <= 1 ? t * t * t : (t -= 2) * t * t + 2) / 2;
 }
 var exponent = 3;
-var polyIn = function custom(e) {
+var polyIn = (function custom(e) {
   e = +e;
   function polyIn2(t) {
     return Math.pow(t, e);
   }
   polyIn2.exponent = custom;
   return polyIn2;
-}(exponent);
-var polyOut = function custom2(e) {
+})(exponent);
+var polyOut = (function custom2(e) {
   e = +e;
   function polyOut2(t) {
     return 1 - Math.pow(1 - t, e);
   }
   polyOut2.exponent = custom2;
   return polyOut2;
-}(exponent);
-var polyInOut = function custom3(e) {
+})(exponent);
+var polyInOut = (function custom3(e) {
   e = +e;
   function polyInOut2(t) {
     return ((t *= 2) <= 1 ? Math.pow(t, e) : 2 - Math.pow(2 - t, e)) / 2;
   }
   polyInOut2.exponent = custom3;
   return polyInOut2;
-}(exponent);
+})(exponent);
 var pi = Math.PI;
 var halfPi = pi / 2;
-function tpmt(x3) {
-  return (Math.pow(2, -10 * x3) - 9765625e-10) * 1.0009775171065494;
+function tpmt(x2) {
+  return (Math.pow(2, -10 * x2) - 9765625e-10) * 1.0009775171065494;
 }
 var b1 = 4 / 11;
 var b2 = 6 / 11;
@@ -2049,34 +1970,34 @@ var b8 = 21 / 22;
 var b9 = 63 / 64;
 var b0 = 1 / b1 / b1;
 var overshoot = 1.70158;
-var backIn = function custom4(s) {
+var backIn = (function custom4(s) {
   s = +s;
   function backIn2(t) {
     return (t = +t) * t * (s * (t - 1) + t);
   }
   backIn2.overshoot = custom4;
   return backIn2;
-}(overshoot);
-var backOut = function custom5(s) {
+})(overshoot);
+var backOut = (function custom5(s) {
   s = +s;
   function backOut2(t) {
     return --t * t * ((t + 1) * s + t) + 1;
   }
   backOut2.overshoot = custom5;
   return backOut2;
-}(overshoot);
-var backInOut = function custom6(s) {
+})(overshoot);
+var backInOut = (function custom6(s) {
   s = +s;
   function backInOut2(t) {
     return ((t *= 2) < 1 ? t * t * ((s + 1) * t - s) : (t -= 2) * t * ((s + 1) * t + s) + 2) / 2;
   }
   backInOut2.overshoot = custom6;
   return backInOut2;
-}(overshoot);
+})(overshoot);
 var tau = 2 * Math.PI;
 var amplitude = 1;
 var period = 0.3;
-var elasticIn = function custom7(a2, p) {
+var elasticIn = (function custom7(a2, p) {
   var s = Math.asin(1 / (a2 = Math.max(1, a2))) * (p /= tau);
   function elasticIn2(t) {
     return a2 * tpmt(- --t) * Math.sin((s - t) / p);
@@ -2088,8 +2009,8 @@ var elasticIn = function custom7(a2, p) {
     return custom7(a2, p2);
   };
   return elasticIn2;
-}(amplitude, period);
-var elasticOut = function custom8(a2, p) {
+})(amplitude, period);
+var elasticOut = (function custom8(a2, p) {
   var s = Math.asin(1 / (a2 = Math.max(1, a2))) * (p /= tau);
   function elasticOut2(t) {
     return 1 - a2 * tpmt(t = +t) * Math.sin((t + s) / p);
@@ -2101,8 +2022,8 @@ var elasticOut = function custom8(a2, p) {
     return custom8(a2, p2);
   };
   return elasticOut2;
-}(amplitude, period);
-var elasticInOut = function custom9(a2, p) {
+})(amplitude, period);
+var elasticInOut = (function custom9(a2, p) {
   var s = Math.asin(1 / (a2 = Math.max(1, a2))) * (p /= tau);
   function elasticInOut2(t) {
     return ((t = t * 2 - 1) < 0 ? a2 * tpmt(-t) * Math.sin((s - t) / p) : 2 - a2 * tpmt(t) * Math.sin((s + t) / p)) / 2;
@@ -2114,7 +2035,7 @@ var elasticInOut = function custom9(a2, p) {
     return custom9(a2, p2);
   };
   return elasticInOut2;
-}(amplitude, period);
+})(amplitude, period);
 
 // node_modules/d3-transition/dist/d3-transition.mjs
 var emptyOn = dispatch("start", "end", "cancel", "interrupt");
@@ -2356,7 +2277,7 @@ function attrFunctionNS2(fullname, interpolate2, value) {
   };
 }
 function transition_attr(name, value) {
-  var fullname = namespace_default(name), i = fullname === "transform" ? interpolateTransformSvg : interpolate;
+  var fullname = namespace(name), i = fullname === "transform" ? interpolateTransformSvg : interpolate;
   return this.attrTween(name, typeof value === "function" ? (fullname.local ? attrFunctionNS2 : attrFunction2)(fullname, i, tweenValue(this, "attr." + name, value)) : value == null ? (fullname.local ? attrRemoveNS2 : attrRemove2)(fullname) : (fullname.local ? attrConstantNS2 : attrConstant2)(fullname, i, value));
 }
 function attrInterpolate(name, i) {
@@ -2394,7 +2315,7 @@ function transition_attrTween(name, value) {
   if (arguments.length < 2) return (key = this.tween(key)) && key._value;
   if (value == null) return this.tween(key, null);
   if (typeof value !== "function") throw new Error();
-  var fullname = namespace_default(name);
+  var fullname = namespace(name);
   return this.tween(key, (fullname.local ? attrTweenNS : attrTween)(fullname, value));
 }
 function delayFunction(id2, value) {
@@ -2447,7 +2368,7 @@ function transition_easeVarying(value) {
   return this.each(easeVarying(this._id, value));
 }
 function transition_filter(match) {
-  if (typeof match !== "function") match = matcher_default(match);
+  if (typeof match !== "function") match = matcher(match);
   for (var groups = this._groups, m2 = groups.length, subgroups = new Array(m2), j = 0; j < m2; ++j) {
     for (var group = groups[j], n = group.length, subgroup = subgroups[j] = [], node, i = 0; i < n; ++i) {
       if ((node = group[i]) && match.call(node, node.__data__, i, group)) {
@@ -2500,12 +2421,12 @@ function removeFunction(id2) {
 function transition_remove() {
   return this.on("end.remove", removeFunction(this._id));
 }
-function transition_select(select) {
+function transition_select(select2) {
   var name = this._name, id2 = this._id;
-  if (typeof select !== "function") select = selector_default(select);
+  if (typeof select2 !== "function") select2 = selector(select2);
   for (var groups = this._groups, m2 = groups.length, subgroups = new Array(m2), j = 0; j < m2; ++j) {
     for (var group = groups[j], n = group.length, subgroup = subgroups[j] = new Array(n), node, subnode, i = 0; i < n; ++i) {
-      if ((node = group[i]) && (subnode = select.call(node, node.__data__, i, group))) {
+      if ((node = group[i]) && (subnode = select2.call(node, node.__data__, i, group))) {
         if ("__data__" in node) subnode.__data__ = node.__data__;
         subgroup[i] = subnode;
         schedule(subgroup[i], name, id2, i, subgroup, get2(node, id2));
@@ -2514,13 +2435,13 @@ function transition_select(select) {
   }
   return new Transition(subgroups, this._parents, name, id2);
 }
-function transition_selectAll(select) {
+function transition_selectAll(select2) {
   var name = this._name, id2 = this._id;
-  if (typeof select !== "function") select = selectorAll_default(select);
+  if (typeof select2 !== "function") select2 = selectorAll(select2);
   for (var groups = this._groups, m2 = groups.length, subgroups = [], parents = [], j = 0; j < m2; ++j) {
     for (var group = groups[j], n = group.length, node, i = 0; i < n; ++i) {
       if (node = group[i]) {
-        for (var children2 = select.call(node, node.__data__, i, group), child, inherit2 = get2(node, id2), k = 0, l = children2.length; k < l; ++k) {
+        for (var children2 = select2.call(node, node.__data__, i, group), child, inherit2 = get2(node, id2), k = 0, l = children2.length; k < l; ++k) {
           if (child = children2[k]) {
             schedule(child, name, id2, k, children2, inherit2);
           }
@@ -2532,7 +2453,7 @@ function transition_selectAll(select) {
   }
   return new Transition(subgroups, parents, name, id2);
 }
-var Selection2 = selection_default.prototype.constructor;
+var Selection2 = selection.prototype.constructor;
 function transition_selection() {
   return new Selection2(this._groups, this._parents);
 }
@@ -2677,12 +2598,12 @@ function Transition(groups, parents, name, id2) {
   this._id = id2;
 }
 function transition(name) {
-  return selection_default().transition(name);
+  return selection().transition(name);
 }
 function newId() {
   return ++id;
 }
-var selection_prototype = selection_default.prototype;
+var selection_prototype = selection.prototype;
 Transition.prototype = transition.prototype = {
   constructor: Transition,
   select: transition_select,
@@ -2747,22 +2668,22 @@ function selection_transition(name) {
   }
   return new Transition(groups, this._parents, name, id2);
 }
-selection_default.prototype.interrupt = selection_interrupt;
-selection_default.prototype.transition = selection_transition;
+selection.prototype.interrupt = selection_interrupt;
+selection.prototype.transition = selection_transition;
 
 // node_modules/d3-zoom/src/constant.js
-var constant_default3 = (x3) => () => x3;
+var constant_default = (x2) => () => x2;
 
 // node_modules/d3-zoom/src/event.js
 function ZoomEvent(type, {
-  sourceEvent,
+  sourceEvent: sourceEvent2,
   target,
   transform: transform2,
   dispatch: dispatch2
 }) {
   Object.defineProperties(this, {
     type: { value: type, enumerable: true, configurable: true },
-    sourceEvent: { value: sourceEvent, enumerable: true, configurable: true },
+    sourceEvent: { value: sourceEvent2, enumerable: true, configurable: true },
     target: { value: target, enumerable: true, configurable: true },
     transform: { value: transform2, enumerable: true, configurable: true },
     _: { value: dispatch2 }
@@ -2770,42 +2691,42 @@ function ZoomEvent(type, {
 }
 
 // node_modules/d3-zoom/src/transform.js
-function Transform(k, x3, y3) {
+function Transform(k, x2, y2) {
   this.k = k;
-  this.x = x3;
-  this.y = y3;
+  this.x = x2;
+  this.y = y2;
 }
 Transform.prototype = {
   constructor: Transform,
   scale: function(k) {
     return k === 1 ? this : new Transform(this.k * k, this.x, this.y);
   },
-  translate: function(x3, y3) {
-    return x3 === 0 & y3 === 0 ? this : new Transform(this.k, this.x + this.k * x3, this.y + this.k * y3);
+  translate: function(x2, y2) {
+    return x2 === 0 & y2 === 0 ? this : new Transform(this.k, this.x + this.k * x2, this.y + this.k * y2);
   },
   apply: function(point) {
     return [point[0] * this.k + this.x, point[1] * this.k + this.y];
   },
-  applyX: function(x3) {
-    return x3 * this.k + this.x;
+  applyX: function(x2) {
+    return x2 * this.k + this.x;
   },
-  applyY: function(y3) {
-    return y3 * this.k + this.y;
+  applyY: function(y2) {
+    return y2 * this.k + this.y;
   },
   invert: function(location) {
     return [(location[0] - this.x) / this.k, (location[1] - this.y) / this.k];
   },
-  invertX: function(x3) {
-    return (x3 - this.x) / this.k;
+  invertX: function(x2) {
+    return (x2 - this.x) / this.k;
   },
-  invertY: function(y3) {
-    return (y3 - this.y) / this.k;
+  invertY: function(y2) {
+    return (y2 - this.y) / this.k;
   },
-  rescaleX: function(x3) {
-    return x3.copy().domain(x3.range().map(this.invertX, this).map(x3.invert, x3));
+  rescaleX: function(x2) {
+    return x2.copy().domain(x2.range().map(this.invertX, this).map(x2.invert, x2));
   },
-  rescaleY: function(y3) {
-    return y3.copy().domain(y3.range().map(this.invertY, this).map(y3.invert, y3));
+  rescaleY: function(y2) {
+    return y2.copy().domain(y2.range().map(this.invertY, this).map(y2.invert, y2));
   },
   toString: function() {
     return "translate(" + this.x + "," + this.y + ") scale(" + this.k + ")";
@@ -2822,7 +2743,7 @@ function transform(node) {
 function nopropagation2(event) {
   event.stopImmediatePropagation();
 }
-function noevent_default2(event) {
+function noevent_default(event) {
   event.preventDefault();
   event.stopImmediatePropagation();
 }
@@ -2887,20 +2808,20 @@ function zoom_default() {
       return constrain(translate(scale(t02, k1), p0, p1), e, translateExtent);
     }, p, event);
   };
-  zoom2.translateBy = function(selection2, x3, y3, event) {
+  zoom2.translateBy = function(selection2, x2, y2, event) {
     zoom2.transform(selection2, function() {
       return constrain(this.__zoom.translate(
-        typeof x3 === "function" ? x3.apply(this, arguments) : x3,
-        typeof y3 === "function" ? y3.apply(this, arguments) : y3
+        typeof x2 === "function" ? x2.apply(this, arguments) : x2,
+        typeof y2 === "function" ? y2.apply(this, arguments) : y2
       ), extent.apply(this, arguments), translateExtent);
     }, null, event);
   };
-  zoom2.translateTo = function(selection2, x3, y3, p, event) {
+  zoom2.translateTo = function(selection2, x2, y2, p, event) {
     zoom2.transform(selection2, function() {
       var e = extent.apply(this, arguments), t = this.__zoom, p0 = p == null ? centroid(e) : typeof p === "function" ? p.apply(this, arguments) : p;
       return constrain(identity2.translate(p0[0], p0[1]).scale(t.k).translate(
-        typeof x3 === "function" ? -x3.apply(this, arguments) : -x3,
-        typeof y3 === "function" ? -y3.apply(this, arguments) : -y3
+        typeof x2 === "function" ? -x2.apply(this, arguments) : -x2,
+        typeof y2 === "function" ? -y2.apply(this, arguments) : -y2
       ), e, translateExtent);
     }, p, event);
   };
@@ -2909,8 +2830,8 @@ function zoom_default() {
     return k === transform2.k ? transform2 : new Transform(k, transform2.x, transform2.y);
   }
   function translate(transform2, p0, p1) {
-    var x3 = p0[0] - p1[0] * transform2.k, y3 = p0[1] - p1[1] * transform2.k;
-    return x3 === transform2.x && y3 === transform2.y ? transform2 : new Transform(transform2.k, x3, y3);
+    var x2 = p0[0] - p1[0] * transform2.k, y2 = p0[1] - p1[1] * transform2.k;
+    return x2 === transform2.x && y2 === transform2.y ? transform2 : new Transform(transform2.k, x2, y2);
   }
   function centroid(extent2) {
     return [(+extent2[0][0] + +extent2[1][0]) / 2, (+extent2[0][1] + +extent2[1][1]) / 2];
@@ -2971,7 +2892,7 @@ function zoom_default() {
       return this;
     },
     emit: function(type) {
-      var d = select_default2(this.that).datum();
+      var d = select(this.that).datum();
       listeners.call(
         type,
         this.that,
@@ -2988,7 +2909,7 @@ function zoom_default() {
   };
   function wheeled(event, ...args) {
     if (!filter2.apply(this, arguments)) return;
-    var g = gesture(this, args).event(event), t = this.__zoom, k = Math.max(scaleExtent[0], Math.min(scaleExtent[1], t.k * Math.pow(2, wheelDelta.apply(this, arguments)))), p = pointer_default(event);
+    var g = gesture(this, args).event(event), t = this.__zoom, k = Math.max(scaleExtent[0], Math.min(scaleExtent[1], t.k * Math.pow(2, wheelDelta.apply(this, arguments)))), p = pointer(event);
     if (g.wheel) {
       if (g.mouse[0][0] !== p[0] || g.mouse[0][1] !== p[1]) {
         g.mouse[1] = t.invert(g.mouse[0] = p);
@@ -3000,7 +2921,7 @@ function zoom_default() {
       interrupt(this);
       g.start();
     }
-    noevent_default2(event);
+    noevent_default(event);
     g.wheel = setTimeout(wheelidled, wheelDelay);
     g.zoom("mouse", constrain(translate(scale(t, k), g.mouse[0], g.mouse[1]), g.extent, translateExtent));
     function wheelidled() {
@@ -3010,40 +2931,40 @@ function zoom_default() {
   }
   function mousedowned(event, ...args) {
     if (touchending || !filter2.apply(this, arguments)) return;
-    var currentTarget = event.currentTarget, g = gesture(this, args, true).event(event), v = select_default2(event.view).on("mousemove.zoom", mousemoved, true).on("mouseup.zoom", mouseupped, true), p = pointer_default(event, currentTarget), x0 = event.clientX, y0 = event.clientY;
-    nodrag_default(event.view);
+    var currentTarget = event.currentTarget, g = gesture(this, args, true).event(event), v = select(event.view).on("mousemove.zoom", mousemoved, true).on("mouseup.zoom", mouseupped, true), p = pointer(event, currentTarget), x0 = event.clientX, y0 = event.clientY;
+    nodrag(event.view);
     nopropagation2(event);
     g.mouse = [p, this.__zoom.invert(p)];
     interrupt(this);
     g.start();
     function mousemoved(event2) {
-      noevent_default2(event2);
+      noevent_default(event2);
       if (!g.moved) {
         var dx = event2.clientX - x0, dy = event2.clientY - y0;
         g.moved = dx * dx + dy * dy > clickDistance2;
       }
-      g.event(event2).zoom("mouse", constrain(translate(g.that.__zoom, g.mouse[0] = pointer_default(event2, currentTarget), g.mouse[1]), g.extent, translateExtent));
+      g.event(event2).zoom("mouse", constrain(translate(g.that.__zoom, g.mouse[0] = pointer(event2, currentTarget), g.mouse[1]), g.extent, translateExtent));
     }
     function mouseupped(event2) {
       v.on("mousemove.zoom mouseup.zoom", null);
       yesdrag(event2.view, g.moved);
-      noevent_default2(event2);
+      noevent_default(event2);
       g.event(event2).end();
     }
   }
   function dblclicked(event, ...args) {
     if (!filter2.apply(this, arguments)) return;
-    var t02 = this.__zoom, p0 = pointer_default(event.changedTouches ? event.changedTouches[0] : event, this), p1 = t02.invert(p0), k1 = t02.k * (event.shiftKey ? 0.5 : 2), t12 = constrain(translate(scale(t02, k1), p0, p1), extent.apply(this, args), translateExtent);
-    noevent_default2(event);
-    if (duration > 0) select_default2(this).transition().duration(duration).call(schedule2, t12, p0, event);
-    else select_default2(this).call(zoom2.transform, t12, p0, event);
+    var t02 = this.__zoom, p0 = pointer(event.changedTouches ? event.changedTouches[0] : event, this), p1 = t02.invert(p0), k1 = t02.k * (event.shiftKey ? 0.5 : 2), t12 = constrain(translate(scale(t02, k1), p0, p1), extent.apply(this, args), translateExtent);
+    noevent_default(event);
+    if (duration > 0) select(this).transition().duration(duration).call(schedule2, t12, p0, event);
+    else select(this).call(zoom2.transform, t12, p0, event);
   }
   function touchstarted(event, ...args) {
     if (!filter2.apply(this, arguments)) return;
     var touches = event.touches, n = touches.length, g = gesture(this, args, event.changedTouches.length === n).event(event), started, i, t, p;
     nopropagation2(event);
     for (i = 0; i < n; ++i) {
-      t = touches[i], p = pointer_default(t, this);
+      t = touches[i], p = pointer(t, this);
       p = [p, this.__zoom.invert(p), t.identifier];
       if (!g.touch0) g.touch0 = p, started = true, g.taps = 1 + !!touchstarting;
       else if (!g.touch1 && g.touch0[2] !== p[2]) g.touch1 = p, g.taps = 0;
@@ -3060,9 +2981,9 @@ function zoom_default() {
   function touchmoved(event, ...args) {
     if (!this.__zooming) return;
     var g = gesture(this, args).event(event), touches = event.changedTouches, n = touches.length, i, t, p, l;
-    noevent_default2(event);
+    noevent_default(event);
     for (i = 0; i < n; ++i) {
-      t = touches[i], p = pointer_default(t, this);
+      t = touches[i], p = pointer(t, this);
       if (g.touch0 && g.touch0[2] === t.identifier) g.touch0[0] = p;
       else if (g.touch1 && g.touch1[2] === t.identifier) g.touch1[0] = p;
     }
@@ -3094,25 +3015,25 @@ function zoom_default() {
     else {
       g.end();
       if (g.taps === 2) {
-        t = pointer_default(t, this);
+        t = pointer(t, this);
         if (Math.hypot(touchfirst[0] - t[0], touchfirst[1] - t[1]) < tapDistance) {
-          var p = select_default2(this).on("dblclick.zoom");
+          var p = select(this).on("dblclick.zoom");
           if (p) p.apply(this, arguments);
         }
       }
     }
   }
   zoom2.wheelDelta = function(_) {
-    return arguments.length ? (wheelDelta = typeof _ === "function" ? _ : constant_default3(+_), zoom2) : wheelDelta;
+    return arguments.length ? (wheelDelta = typeof _ === "function" ? _ : constant_default(+_), zoom2) : wheelDelta;
   };
   zoom2.filter = function(_) {
-    return arguments.length ? (filter2 = typeof _ === "function" ? _ : constant_default3(!!_), zoom2) : filter2;
+    return arguments.length ? (filter2 = typeof _ === "function" ? _ : constant_default(!!_), zoom2) : filter2;
   };
   zoom2.touchable = function(_) {
-    return arguments.length ? (touchable = typeof _ === "function" ? _ : constant_default3(!!_), zoom2) : touchable;
+    return arguments.length ? (touchable = typeof _ === "function" ? _ : constant_default(!!_), zoom2) : touchable;
   };
   zoom2.extent = function(_) {
-    return arguments.length ? (extent = typeof _ === "function" ? _ : constant_default3([[+_[0][0], +_[0][1]], [+_[1][0], +_[1][1]]]), zoom2) : extent;
+    return arguments.length ? (extent = typeof _ === "function" ? _ : constant_default([[+_[0][0], +_[0][1]], [+_[1][0], +_[1][1]]]), zoom2) : extent;
   };
   zoom2.scaleExtent = function(_) {
     return arguments.length ? (scaleExtent[0] = +_[0], scaleExtent[1] = +_[1], zoom2) : [scaleExtent[0], scaleExtent[1]];
@@ -3142,62 +3063,33 @@ function zoom_default() {
   return zoom2;
 }
 
-// node_modules/d3-force/src/center.js
-function center_default(x3, y3) {
-  var nodes, strength = 1;
-  if (x3 == null) x3 = 0;
-  if (y3 == null) y3 = 0;
-  function force() {
-    var i, n = nodes.length, node, sx = 0, sy = 0;
-    for (i = 0; i < n; ++i) {
-      node = nodes[i], sx += node.x, sy += node.y;
-    }
-    for (sx = (sx / n - x3) * strength, sy = (sy / n - y3) * strength, i = 0; i < n; ++i) {
-      node = nodes[i], node.x -= sx, node.y -= sy;
-    }
-  }
-  force.initialize = function(_) {
-    nodes = _;
-  };
-  force.x = function(_) {
-    return arguments.length ? (x3 = +_, force) : x3;
-  };
-  force.y = function(_) {
-    return arguments.length ? (y3 = +_, force) : y3;
-  };
-  force.strength = function(_) {
-    return arguments.length ? (strength = +_, force) : strength;
-  };
-  return force;
-}
-
 // node_modules/d3-quadtree/dist/d3-quadtree.mjs
 function tree_add(d) {
-  const x3 = +this._x.call(null, d), y3 = +this._y.call(null, d);
-  return add(this.cover(x3, y3), x3, y3, d);
+  const x2 = +this._x.call(null, d), y2 = +this._y.call(null, d);
+  return add(this.cover(x2, y2), x2, y2, d);
 }
-function add(tree, x3, y3, d) {
-  if (isNaN(x3) || isNaN(y3)) return tree;
-  var parent, node = tree._root, leaf = { data: d }, x0 = tree._x0, y0 = tree._y0, x1 = tree._x1, y1 = tree._y1, xm, ym, xp, yp, right, bottom, i, j;
-  if (!node) return tree._root = leaf, tree;
+function add(tree2, x2, y2, d) {
+  if (isNaN(x2) || isNaN(y2)) return tree2;
+  var parent, node = tree2._root, leaf = { data: d }, x0 = tree2._x0, y0 = tree2._y0, x1 = tree2._x1, y1 = tree2._y1, xm, ym, xp, yp, right, bottom, i, j;
+  if (!node) return tree2._root = leaf, tree2;
   while (node.length) {
-    if (right = x3 >= (xm = (x0 + x1) / 2)) x0 = xm;
+    if (right = x2 >= (xm = (x0 + x1) / 2)) x0 = xm;
     else x1 = xm;
-    if (bottom = y3 >= (ym = (y0 + y1) / 2)) y0 = ym;
+    if (bottom = y2 >= (ym = (y0 + y1) / 2)) y0 = ym;
     else y1 = ym;
-    if (parent = node, !(node = node[i = bottom << 1 | right])) return parent[i] = leaf, tree;
+    if (parent = node, !(node = node[i = bottom << 1 | right])) return parent[i] = leaf, tree2;
   }
-  xp = +tree._x.call(null, node.data);
-  yp = +tree._y.call(null, node.data);
-  if (x3 === xp && y3 === yp) return leaf.next = node, parent ? parent[i] = leaf : tree._root = leaf, tree;
+  xp = +tree2._x.call(null, node.data);
+  yp = +tree2._y.call(null, node.data);
+  if (x2 === xp && y2 === yp) return leaf.next = node, parent ? parent[i] = leaf : tree2._root = leaf, tree2;
   do {
-    parent = parent ? parent[i] = new Array(4) : tree._root = new Array(4);
-    if (right = x3 >= (xm = (x0 + x1) / 2)) x0 = xm;
+    parent = parent ? parent[i] = new Array(4) : tree2._root = new Array(4);
+    if (right = x2 >= (xm = (x0 + x1) / 2)) x0 = xm;
     else x1 = xm;
-    if (bottom = y3 >= (ym = (y0 + y1) / 2)) y0 = ym;
+    if (bottom = y2 >= (ym = (y0 + y1) / 2)) y0 = ym;
     else y1 = ym;
   } while ((i = bottom << 1 | right) === (j = (yp >= ym) << 1 | xp >= xm));
-  return parent[j] = node, parent[i] = leaf, tree;
+  return parent[j] = node, parent[i] = leaf, tree2;
 }
 function addAll(data) {
   if (!Array.isArray(data)) data = Array.from(data);
@@ -3205,17 +3097,17 @@ function addAll(data) {
   const xz = new Float64Array(n);
   const yz = new Float64Array(n);
   let x0 = Infinity, y0 = x0, x1 = -x0, y1 = x1;
-  for (let i = 0, d, x3, y3; i < n; ++i) {
-    if (isNaN(x3 = +this._x.call(null, d = data[i])) || isNaN(y3 = +this._y.call(null, d))) {
+  for (let i = 0, d, x2, y2; i < n; ++i) {
+    if (isNaN(x2 = +this._x.call(null, d = data[i])) || isNaN(y2 = +this._y.call(null, d))) {
       xz[i] = NaN;
       continue;
     }
-    xz[i] = x3;
-    yz[i] = y3;
-    if (x3 < x0) x0 = x3;
-    if (x3 > x1) x1 = x3;
-    if (y3 < y0) y0 = y3;
-    if (y3 > y1) y1 = y3;
+    xz[i] = x2;
+    yz[i] = y2;
+    if (x2 < x0) x0 = x2;
+    if (x2 > x1) x1 = x2;
+    if (y2 < y0) y0 = y2;
+    if (y2 > y1) y1 = y2;
   }
   if (x0 > x1 || y0 > y1) return this;
   this.cover(x0, y0).cover(x1, y1);
@@ -3224,16 +3116,16 @@ function addAll(data) {
   }
   return this;
 }
-function tree_cover(x3, y3) {
-  if (isNaN(x3 = +x3) || isNaN(y3 = +y3)) return this;
+function tree_cover(x2, y2) {
+  if (isNaN(x2 = +x2) || isNaN(y2 = +y2)) return this;
   var x0 = this._x0, y0 = this._y0, x1 = this._x1, y1 = this._y1;
   if (isNaN(x0)) {
-    x1 = (x0 = Math.floor(x3)) + 1;
-    y1 = (y0 = Math.floor(y3)) + 1;
+    x1 = (x0 = Math.floor(x2)) + 1;
+    y1 = (y0 = Math.floor(y2)) + 1;
   } else {
     var z = x1 - x0 || 1, node = this._root, parent, i;
-    while (x0 > x3 || x3 >= x1 || y0 > y3 || y3 >= y1) {
-      i = (y3 < y0) << 1 | x3 < x0;
+    while (x0 > x2 || x2 >= x1 || y0 > y2 || y2 >= y1) {
+      i = (y2 < y0) << 1 | x2 < x0;
       parent = new Array(4), parent[i] = node, node = parent, z *= 2;
       switch (i) {
         case 0:
@@ -3277,17 +3169,17 @@ function Quad(node, x0, y0, x1, y1) {
   this.x1 = x1;
   this.y1 = y1;
 }
-function tree_find(x3, y3, radius) {
-  var data, x0 = this._x0, y0 = this._y0, x1, y1, x22, y22, x32 = this._x1, y32 = this._y1, quads = [], node = this._root, q, i;
-  if (node) quads.push(new Quad(node, x0, y0, x32, y32));
+function tree_find(x2, y2, radius) {
+  var data, x0 = this._x0, y0 = this._y0, x1, y1, x22, y22, x3 = this._x1, y3 = this._y1, quads = [], node = this._root, q, i;
+  if (node) quads.push(new Quad(node, x0, y0, x3, y3));
   if (radius == null) radius = Infinity;
   else {
-    x0 = x3 - radius, y0 = y3 - radius;
-    x32 = x3 + radius, y32 = y3 + radius;
+    x0 = x2 - radius, y0 = y2 - radius;
+    x3 = x2 + radius, y3 = y2 + radius;
     radius *= radius;
   }
   while (q = quads.pop()) {
-    if (!(node = q.node) || (x1 = q.x0) > x32 || (y1 = q.y0) > y32 || (x22 = q.x1) < x0 || (y22 = q.y1) < y0) continue;
+    if (!(node = q.node) || (x1 = q.x0) > x3 || (y1 = q.y0) > y3 || (x22 = q.x1) < x0 || (y22 = q.y1) < y0) continue;
     if (node.length) {
       var xm = (x1 + x22) / 2, ym = (y1 + y22) / 2;
       quads.push(
@@ -3296,17 +3188,17 @@ function tree_find(x3, y3, radius) {
         new Quad(node[1], xm, y1, x22, ym),
         new Quad(node[0], x1, y1, xm, ym)
       );
-      if (i = (y3 >= ym) << 1 | x3 >= xm) {
+      if (i = (y2 >= ym) << 1 | x2 >= xm) {
         q = quads[quads.length - 1];
         quads[quads.length - 1] = quads[quads.length - 1 - i];
         quads[quads.length - 1 - i] = q;
       }
     } else {
-      var dx = x3 - +this._x.call(null, node.data), dy = y3 - +this._y.call(null, node.data), d2 = dx * dx + dy * dy;
+      var dx = x2 - +this._x.call(null, node.data), dy = y2 - +this._y.call(null, node.data), d2 = dx * dx + dy * dy;
       if (d2 < radius) {
         var d = Math.sqrt(radius = d2);
-        x0 = x3 - d, y0 = y3 - d;
-        x32 = x3 + d, y32 = y3 + d;
+        x0 = x2 - d, y0 = y2 - d;
+        x3 = x2 + d, y3 = y2 + d;
         data = node.data;
       }
     }
@@ -3314,13 +3206,13 @@ function tree_find(x3, y3, radius) {
   return data;
 }
 function tree_remove(d) {
-  if (isNaN(x3 = +this._x.call(null, d)) || isNaN(y3 = +this._y.call(null, d))) return this;
-  var parent, node = this._root, retainer, previous, next, x0 = this._x0, y0 = this._y0, x1 = this._x1, y1 = this._y1, x3, y3, xm, ym, right, bottom, i, j;
+  if (isNaN(x2 = +this._x.call(null, d)) || isNaN(y2 = +this._y.call(null, d))) return this;
+  var parent, node = this._root, retainer, previous, next, x0 = this._x0, y0 = this._y0, x1 = this._x1, y1 = this._y1, x2, y2, xm, ym, right, bottom, i, j;
   if (!node) return this;
   if (node.length) while (true) {
-    if (right = x3 >= (xm = (x0 + x1) / 2)) x0 = xm;
+    if (right = x2 >= (xm = (x0 + x1) / 2)) x0 = xm;
     else x1 = xm;
-    if (bottom = y3 >= (ym = (y0 + y1) / 2)) y0 = ym;
+    if (bottom = y2 >= (ym = (y0 + y1) / 2)) y0 = ym;
     else y1 = ym;
     if (!(parent = node, node = node[i = bottom << 1 | right])) return this;
     if (!node.length) break;
@@ -3398,13 +3290,13 @@ function defaultY(d) {
 function tree_y(_) {
   return arguments.length ? (this._y = _, this) : this._y;
 }
-function quadtree(nodes, x3, y3) {
-  var tree = new Quadtree(x3 == null ? defaultX : x3, y3 == null ? defaultY : y3, NaN, NaN, NaN, NaN);
-  return nodes == null ? tree : tree.addAll(nodes);
+function quadtree(nodes, x2, y2) {
+  var tree2 = new Quadtree(x2 == null ? defaultX : x2, y2 == null ? defaultY : y2, NaN, NaN, NaN, NaN);
+  return nodes == null ? tree2 : tree2.addAll(nodes);
 }
-function Quadtree(x3, y3, x0, y0, x1, y1) {
-  this._x = x3;
-  this._y = y3;
+function Quadtree(x2, y2, x0, y0, x1, y1) {
+  this._x = x2;
+  this._y = y2;
   this._x0 = x0;
   this._y0 = y0;
   this._x1 = x1;
@@ -3447,53 +3339,76 @@ treeProto.visitAfter = tree_visitAfter;
 treeProto.x = tree_x;
 treeProto.y = tree_y;
 
-// node_modules/d3-force/src/constant.js
-function constant_default4(x3) {
+// node_modules/d3-force/dist/d3-force.mjs
+function center(x2, y2) {
+  var nodes, strength = 1;
+  if (x2 == null) x2 = 0;
+  if (y2 == null) y2 = 0;
+  function force() {
+    var i, n = nodes.length, node, sx = 0, sy = 0;
+    for (i = 0; i < n; ++i) {
+      node = nodes[i], sx += node.x, sy += node.y;
+    }
+    for (sx = (sx / n - x2) * strength, sy = (sy / n - y2) * strength, i = 0; i < n; ++i) {
+      node = nodes[i], node.x -= sx, node.y -= sy;
+    }
+  }
+  force.initialize = function(_) {
+    nodes = _;
+  };
+  force.x = function(_) {
+    return arguments.length ? (x2 = +_, force) : x2;
+  };
+  force.y = function(_) {
+    return arguments.length ? (y2 = +_, force) : y2;
+  };
+  force.strength = function(_) {
+    return arguments.length ? (strength = +_, force) : strength;
+  };
+  return force;
+}
+function constant4(x2) {
   return function() {
-    return x3;
+    return x2;
   };
 }
-
-// node_modules/d3-force/src/jiggle.js
-function jiggle_default(random) {
+function jiggle(random) {
   return (random() - 0.5) * 1e-6;
 }
-
-// node_modules/d3-force/src/collide.js
-function x(d) {
+function x$2(d) {
   return d.x + d.vx;
 }
-function y(d) {
+function y$2(d) {
   return d.y + d.vy;
 }
-function collide_default(radius) {
+function collide(radius) {
   var nodes, radii, random, strength = 1, iterations = 1;
-  if (typeof radius !== "function") radius = constant_default4(radius == null ? 1 : +radius);
+  if (typeof radius !== "function") radius = constant4(radius == null ? 1 : +radius);
   function force() {
-    var i, n = nodes.length, tree, node, xi, yi, ri, ri2;
+    var i, n = nodes.length, tree2, node, xi, yi, ri, ri2;
     for (var k = 0; k < iterations; ++k) {
-      tree = quadtree(nodes, x, y).visitAfter(prepare);
+      tree2 = quadtree(nodes, x$2, y$2).visitAfter(prepare);
       for (i = 0; i < n; ++i) {
         node = nodes[i];
         ri = radii[node.index], ri2 = ri * ri;
         xi = node.x + node.vx;
         yi = node.y + node.vy;
-        tree.visit(apply);
+        tree2.visit(apply);
       }
     }
     function apply(quad, x0, y0, x1, y1) {
       var data = quad.data, rj = quad.r, r = ri + rj;
       if (data) {
         if (data.index > node.index) {
-          var x3 = xi - data.x - data.vx, y3 = yi - data.y - data.vy, l = x3 * x3 + y3 * y3;
+          var x2 = xi - data.x - data.vx, y2 = yi - data.y - data.vy, l = x2 * x2 + y2 * y2;
           if (l < r * r) {
-            if (x3 === 0) x3 = jiggle_default(random), l += x3 * x3;
-            if (y3 === 0) y3 = jiggle_default(random), l += y3 * y3;
+            if (x2 === 0) x2 = jiggle(random), l += x2 * x2;
+            if (y2 === 0) y2 = jiggle(random), l += y2 * y2;
             l = (r - (l = Math.sqrt(l))) / l * strength;
-            node.vx += (x3 *= l) * (r = (rj *= rj) / (ri2 + rj));
-            node.vy += (y3 *= l) * r;
-            data.vx -= x3 * (r = 1 - r);
-            data.vy -= y3 * r;
+            node.vx += (x2 *= l) * (r = (rj *= rj) / (ri2 + rj));
+            node.vy += (y2 *= l) * r;
+            data.vx -= x2 * (r = 1 - r);
+            data.vy -= y2 * r;
           }
         }
         return;
@@ -3527,12 +3442,10 @@ function collide_default(radius) {
     return arguments.length ? (strength = +_, force) : strength;
   };
   force.radius = function(_) {
-    return arguments.length ? (radius = typeof _ === "function" ? _ : constant_default4(+_), initialize(), force) : radius;
+    return arguments.length ? (radius = typeof _ === "function" ? _ : constant4(+_), initialize(), force) : radius;
   };
   return force;
 }
-
-// node_modules/d3-force/src/link.js
 function index(d) {
   return d.index;
 }
@@ -3541,40 +3454,40 @@ function find2(nodeById, nodeId) {
   if (!node) throw new Error("node not found: " + nodeId);
   return node;
 }
-function link_default(links) {
-  var id2 = index, strength = defaultStrength, strengths, distance = constant_default4(30), distances, nodes, count2, bias, random, iterations = 1;
+function link(links) {
+  var id2 = index, strength = defaultStrength, strengths, distance = constant4(30), distances, nodes, count2, bias, random, iterations = 1;
   if (links == null) links = [];
-  function defaultStrength(link) {
-    return 1 / Math.min(count2[link.source.index], count2[link.target.index]);
+  function defaultStrength(link2) {
+    return 1 / Math.min(count2[link2.source.index], count2[link2.target.index]);
   }
   function force(alpha) {
     for (var k = 0, n = links.length; k < iterations; ++k) {
-      for (var i = 0, link, source, target, x3, y3, l, b; i < n; ++i) {
-        link = links[i], source = link.source, target = link.target;
-        x3 = target.x + target.vx - source.x - source.vx || jiggle_default(random);
-        y3 = target.y + target.vy - source.y - source.vy || jiggle_default(random);
-        l = Math.sqrt(x3 * x3 + y3 * y3);
+      for (var i = 0, link2, source, target, x2, y2, l, b; i < n; ++i) {
+        link2 = links[i], source = link2.source, target = link2.target;
+        x2 = target.x + target.vx - source.x - source.vx || jiggle(random);
+        y2 = target.y + target.vy - source.y - source.vy || jiggle(random);
+        l = Math.sqrt(x2 * x2 + y2 * y2);
         l = (l - distances[i]) / l * alpha * strengths[i];
-        x3 *= l, y3 *= l;
-        target.vx -= x3 * (b = bias[i]);
-        target.vy -= y3 * b;
-        source.vx += x3 * (b = 1 - b);
-        source.vy += y3 * b;
+        x2 *= l, y2 *= l;
+        target.vx -= x2 * (b = bias[i]);
+        target.vy -= y2 * b;
+        source.vx += x2 * (b = 1 - b);
+        source.vy += y2 * b;
       }
     }
   }
   function initialize() {
     if (!nodes) return;
-    var i, n = nodes.length, m2 = links.length, nodeById = new Map(nodes.map((d, i2) => [id2(d, i2, nodes), d])), link;
+    var i, n = nodes.length, m2 = links.length, nodeById = new Map(nodes.map((d, i2) => [id2(d, i2, nodes), d])), link2;
     for (i = 0, count2 = new Array(n); i < m2; ++i) {
-      link = links[i], link.index = i;
-      if (typeof link.source !== "object") link.source = find2(nodeById, link.source);
-      if (typeof link.target !== "object") link.target = find2(nodeById, link.target);
-      count2[link.source.index] = (count2[link.source.index] || 0) + 1;
-      count2[link.target.index] = (count2[link.target.index] || 0) + 1;
+      link2 = links[i], link2.index = i;
+      if (typeof link2.source !== "object") link2.source = find2(nodeById, link2.source);
+      if (typeof link2.target !== "object") link2.target = find2(nodeById, link2.target);
+      count2[link2.source.index] = (count2[link2.source.index] || 0) + 1;
+      count2[link2.target.index] = (count2[link2.target.index] || 0) + 1;
     }
     for (i = 0, bias = new Array(m2); i < m2; ++i) {
-      link = links[i], bias[i] = count2[link.source.index] / (count2[link.source.index] + count2[link.target.index]);
+      link2 = links[i], bias[i] = count2[link2.source.index] / (count2[link2.source.index] + count2[link2.target.index]);
     }
     strengths = new Array(m2), initializeStrength();
     distances = new Array(m2), initializeDistance();
@@ -3606,41 +3519,37 @@ function link_default(links) {
     return arguments.length ? (iterations = +_, force) : iterations;
   };
   force.strength = function(_) {
-    return arguments.length ? (strength = typeof _ === "function" ? _ : constant_default4(+_), initializeStrength(), force) : strength;
+    return arguments.length ? (strength = typeof _ === "function" ? _ : constant4(+_), initializeStrength(), force) : strength;
   };
   force.distance = function(_) {
-    return arguments.length ? (distance = typeof _ === "function" ? _ : constant_default4(+_), initializeDistance(), force) : distance;
+    return arguments.length ? (distance = typeof _ === "function" ? _ : constant4(+_), initializeDistance(), force) : distance;
   };
   return force;
 }
-
-// node_modules/d3-force/src/lcg.js
 var a = 1664525;
 var c = 1013904223;
 var m = 4294967296;
-function lcg_default() {
+function lcg() {
   let s = 1;
   return () => (s = (a * s + c) % m) / m;
 }
-
-// node_modules/d3-force/src/simulation.js
-function x2(d) {
+function x$1(d) {
   return d.x;
 }
-function y2(d) {
+function y$1(d) {
   return d.y;
 }
 var initialRadius = 10;
 var initialAngle = Math.PI * (3 - Math.sqrt(5));
-function simulation_default(nodes) {
-  var simulation, alpha = 1, alphaMin = 1e-3, alphaDecay = 1 - Math.pow(alphaMin, 1 / 300), alphaTarget = 0, velocityDecay = 0.6, forces = /* @__PURE__ */ new Map(), stepper = timer(step), event = dispatch("tick", "end"), random = lcg_default();
+function simulation(nodes) {
+  var simulation2, alpha = 1, alphaMin = 1e-3, alphaDecay = 1 - Math.pow(alphaMin, 1 / 300), alphaTarget = 0, velocityDecay = 0.6, forces = /* @__PURE__ */ new Map(), stepper = timer(step), event = dispatch("tick", "end"), random = lcg();
   if (nodes == null) nodes = [];
   function step() {
     tick();
-    event.call("tick", simulation);
+    event.call("tick", simulation2);
     if (alpha < alphaMin) {
       stepper.stop();
-      event.call("end", simulation);
+      event.call("end", simulation2);
     }
   }
   function tick(iterations) {
@@ -3659,7 +3568,7 @@ function simulation_default(nodes) {
         else node.y = node.fy, node.vy = 0;
       }
     }
-    return simulation;
+    return simulation2;
   }
   function initializeNodes() {
     for (var i = 0, n = nodes.length, node; i < n; ++i) {
@@ -3681,63 +3590,61 @@ function simulation_default(nodes) {
     return force;
   }
   initializeNodes();
-  return simulation = {
+  return simulation2 = {
     tick,
     restart: function() {
-      return stepper.restart(step), simulation;
+      return stepper.restart(step), simulation2;
     },
     stop: function() {
-      return stepper.stop(), simulation;
+      return stepper.stop(), simulation2;
     },
     nodes: function(_) {
-      return arguments.length ? (nodes = _, initializeNodes(), forces.forEach(initializeForce), simulation) : nodes;
+      return arguments.length ? (nodes = _, initializeNodes(), forces.forEach(initializeForce), simulation2) : nodes;
     },
     alpha: function(_) {
-      return arguments.length ? (alpha = +_, simulation) : alpha;
+      return arguments.length ? (alpha = +_, simulation2) : alpha;
     },
     alphaMin: function(_) {
-      return arguments.length ? (alphaMin = +_, simulation) : alphaMin;
+      return arguments.length ? (alphaMin = +_, simulation2) : alphaMin;
     },
     alphaDecay: function(_) {
-      return arguments.length ? (alphaDecay = +_, simulation) : +alphaDecay;
+      return arguments.length ? (alphaDecay = +_, simulation2) : +alphaDecay;
     },
     alphaTarget: function(_) {
-      return arguments.length ? (alphaTarget = +_, simulation) : alphaTarget;
+      return arguments.length ? (alphaTarget = +_, simulation2) : alphaTarget;
     },
     velocityDecay: function(_) {
-      return arguments.length ? (velocityDecay = 1 - _, simulation) : 1 - velocityDecay;
+      return arguments.length ? (velocityDecay = 1 - _, simulation2) : 1 - velocityDecay;
     },
     randomSource: function(_) {
-      return arguments.length ? (random = _, forces.forEach(initializeForce), simulation) : random;
+      return arguments.length ? (random = _, forces.forEach(initializeForce), simulation2) : random;
     },
     force: function(name, _) {
-      return arguments.length > 1 ? (_ == null ? forces.delete(name) : forces.set(name, initializeForce(_)), simulation) : forces.get(name);
+      return arguments.length > 1 ? (_ == null ? forces.delete(name) : forces.set(name, initializeForce(_)), simulation2) : forces.get(name);
     },
-    find: function(x3, y3, radius) {
+    find: function(x2, y2, radius) {
       var i = 0, n = nodes.length, dx, dy, d2, node, closest;
       if (radius == null) radius = Infinity;
       else radius *= radius;
       for (i = 0; i < n; ++i) {
         node = nodes[i];
-        dx = x3 - node.x;
-        dy = y3 - node.y;
+        dx = x2 - node.x;
+        dy = y2 - node.y;
         d2 = dx * dx + dy * dy;
         if (d2 < radius) closest = node, radius = d2;
       }
       return closest;
     },
     on: function(name, _) {
-      return arguments.length > 1 ? (event.on(name, _), simulation) : event.on(name);
+      return arguments.length > 1 ? (event.on(name, _), simulation2) : event.on(name);
     }
   };
 }
-
-// node_modules/d3-force/src/manyBody.js
-function manyBody_default() {
-  var nodes, node, random, alpha, strength = constant_default4(-30), strengths, distanceMin2 = 1, distanceMax2 = Infinity, theta2 = 0.81;
+function manyBody() {
+  var nodes, node, random, alpha, strength = constant4(-30), strengths, distanceMin2 = 1, distanceMax2 = Infinity, theta2 = 0.81;
   function force(_) {
-    var i, n = nodes.length, tree = quadtree(nodes, x2, y2).visitAfter(accumulate);
-    for (alpha = _, i = 0; i < n; ++i) node = nodes[i], tree.visit(apply);
+    var i, n = nodes.length, tree2 = quadtree(nodes, x$1, y$1).visitAfter(accumulate);
+    for (alpha = _, i = 0; i < n; ++i) node = nodes[i], tree2.visit(apply);
   }
   function initialize() {
     if (!nodes) return;
@@ -3746,15 +3653,15 @@ function manyBody_default() {
     for (i = 0; i < n; ++i) node2 = nodes[i], strengths[node2.index] = +strength(node2, i, nodes);
   }
   function accumulate(quad) {
-    var strength2 = 0, q, c2, weight = 0, x3, y3, i;
+    var strength2 = 0, q, c2, weight = 0, x2, y2, i;
     if (quad.length) {
-      for (x3 = y3 = i = 0; i < 4; ++i) {
+      for (x2 = y2 = i = 0; i < 4; ++i) {
         if ((q = quad[i]) && (c2 = Math.abs(q.value))) {
-          strength2 += q.value, weight += c2, x3 += c2 * q.x, y3 += c2 * q.y;
+          strength2 += q.value, weight += c2, x2 += c2 * q.x, y2 += c2 * q.y;
         }
       }
-      quad.x = x3 / weight;
-      quad.y = y3 / weight;
+      quad.x = x2 / weight;
+      quad.y = y2 / weight;
     } else {
       q = quad;
       q.x = q.data.x;
@@ -3765,29 +3672,29 @@ function manyBody_default() {
     }
     quad.value = strength2;
   }
-  function apply(quad, x1, _, x22) {
+  function apply(quad, x1, _, x2) {
     if (!quad.value) return true;
-    var x3 = quad.x - node.x, y3 = quad.y - node.y, w = x22 - x1, l = x3 * x3 + y3 * y3;
+    var x3 = quad.x - node.x, y2 = quad.y - node.y, w = x2 - x1, l = x3 * x3 + y2 * y2;
     if (w * w / theta2 < l) {
       if (l < distanceMax2) {
-        if (x3 === 0) x3 = jiggle_default(random), l += x3 * x3;
-        if (y3 === 0) y3 = jiggle_default(random), l += y3 * y3;
+        if (x3 === 0) x3 = jiggle(random), l += x3 * x3;
+        if (y2 === 0) y2 = jiggle(random), l += y2 * y2;
         if (l < distanceMin2) l = Math.sqrt(distanceMin2 * l);
         node.vx += x3 * quad.value * alpha / l;
-        node.vy += y3 * quad.value * alpha / l;
+        node.vy += y2 * quad.value * alpha / l;
       }
       return true;
     } else if (quad.length || l >= distanceMax2) return;
     if (quad.data !== node || quad.next) {
-      if (x3 === 0) x3 = jiggle_default(random), l += x3 * x3;
-      if (y3 === 0) y3 = jiggle_default(random), l += y3 * y3;
+      if (x3 === 0) x3 = jiggle(random), l += x3 * x3;
+      if (y2 === 0) y2 = jiggle(random), l += y2 * y2;
       if (l < distanceMin2) l = Math.sqrt(distanceMin2 * l);
     }
     do
       if (quad.data !== node) {
         w = strengths[quad.data.index] * alpha / l;
         node.vx += x3 * w;
-        node.vy += y3 * w;
+        node.vy += y2 * w;
       }
     while (quad = quad.next);
   }
@@ -3797,7 +3704,7 @@ function manyBody_default() {
     initialize();
   };
   force.strength = function(_) {
-    return arguments.length ? (strength = typeof _ === "function" ? _ : constant_default4(+_), initialize(), force) : strength;
+    return arguments.length ? (strength = typeof _ === "function" ? _ : constant4(+_), initialize(), force) : strength;
   };
   force.distanceMin = function(_) {
     return arguments.length ? (distanceMin2 = _ * _, force) : Math.sqrt(distanceMin2);
@@ -3810,11 +3717,9 @@ function manyBody_default() {
   };
   return force;
 }
-
-// node_modules/d3-force/src/x.js
-function x_default(x3) {
-  var strength = constant_default4(0.1), nodes, strengths, xz;
-  if (typeof x3 !== "function") x3 = constant_default4(x3 == null ? 0 : +x3);
+function x(x2) {
+  var strength = constant4(0.1), nodes, strengths, xz;
+  if (typeof x2 !== "function") x2 = constant4(x2 == null ? 0 : +x2);
   function force(alpha) {
     for (var i = 0, n = nodes.length, node; i < n; ++i) {
       node = nodes[i], node.vx += (xz[i] - node.x) * strengths[i] * alpha;
@@ -3826,7 +3731,7 @@ function x_default(x3) {
     strengths = new Array(n);
     xz = new Array(n);
     for (i = 0; i < n; ++i) {
-      strengths[i] = isNaN(xz[i] = +x3(nodes[i], i, nodes)) ? 0 : +strength(nodes[i], i, nodes);
+      strengths[i] = isNaN(xz[i] = +x2(nodes[i], i, nodes)) ? 0 : +strength(nodes[i], i, nodes);
     }
   }
   force.initialize = function(_) {
@@ -3834,18 +3739,16 @@ function x_default(x3) {
     initialize();
   };
   force.strength = function(_) {
-    return arguments.length ? (strength = typeof _ === "function" ? _ : constant_default4(+_), initialize(), force) : strength;
+    return arguments.length ? (strength = typeof _ === "function" ? _ : constant4(+_), initialize(), force) : strength;
   };
   force.x = function(_) {
-    return arguments.length ? (x3 = typeof _ === "function" ? _ : constant_default4(+_), initialize(), force) : x3;
+    return arguments.length ? (x2 = typeof _ === "function" ? _ : constant4(+_), initialize(), force) : x2;
   };
   return force;
 }
-
-// node_modules/d3-force/src/y.js
-function y_default(y3) {
-  var strength = constant_default4(0.1), nodes, strengths, yz;
-  if (typeof y3 !== "function") y3 = constant_default4(y3 == null ? 0 : +y3);
+function y(y2) {
+  var strength = constant4(0.1), nodes, strengths, yz;
+  if (typeof y2 !== "function") y2 = constant4(y2 == null ? 0 : +y2);
   function force(alpha) {
     for (var i = 0, n = nodes.length, node; i < n; ++i) {
       node = nodes[i], node.vy += (yz[i] - node.y) * strengths[i] * alpha;
@@ -3857,7 +3760,7 @@ function y_default(y3) {
     strengths = new Array(n);
     yz = new Array(n);
     for (i = 0; i < n; ++i) {
-      strengths[i] = isNaN(yz[i] = +y3(nodes[i], i, nodes)) ? 0 : +strength(nodes[i], i, nodes);
+      strengths[i] = isNaN(yz[i] = +y2(nodes[i], i, nodes)) ? 0 : +strength(nodes[i], i, nodes);
     }
   }
   force.initialize = function(_) {
@@ -3865,36 +3768,32 @@ function y_default(y3) {
     initialize();
   };
   force.strength = function(_) {
-    return arguments.length ? (strength = typeof _ === "function" ? _ : constant_default4(+_), initialize(), force) : strength;
+    return arguments.length ? (strength = typeof _ === "function" ? _ : constant4(+_), initialize(), force) : strength;
   };
   force.y = function(_) {
-    return arguments.length ? (y3 = typeof _ === "function" ? _ : constant_default4(+_), initialize(), force) : y3;
+    return arguments.length ? (y2 = typeof _ === "function" ? _ : constant4(+_), initialize(), force) : y2;
   };
   return force;
 }
 
-// node_modules/d3-hierarchy/src/hierarchy/count.js
+// node_modules/d3-hierarchy/dist/d3-hierarchy.mjs
 function count(node) {
   var sum = 0, children2 = node.children, i = children2 && children2.length;
   if (!i) sum = 1;
   else while (--i >= 0) sum += children2[i].value;
   node.value = sum;
 }
-function count_default() {
+function node_count() {
   return this.eachAfter(count);
 }
-
-// node_modules/d3-hierarchy/src/hierarchy/each.js
-function each_default2(callback, that) {
+function node_each(callback, that) {
   let index2 = -1;
   for (const node of this) {
     callback.call(that, node, ++index2, this);
   }
   return this;
 }
-
-// node_modules/d3-hierarchy/src/hierarchy/eachBefore.js
-function eachBefore_default(callback, that) {
+function node_eachBefore(callback, that) {
   var node = this, nodes = [node], children2, i, index2 = -1;
   while (node = nodes.pop()) {
     callback.call(that, node, ++index2, this);
@@ -3906,9 +3805,7 @@ function eachBefore_default(callback, that) {
   }
   return this;
 }
-
-// node_modules/d3-hierarchy/src/hierarchy/eachAfter.js
-function eachAfter_default(callback, that) {
+function node_eachAfter(callback, that) {
   var node = this, nodes = [node], next = [], children2, i, n, index2 = -1;
   while (node = nodes.pop()) {
     next.push(node);
@@ -3923,9 +3820,7 @@ function eachAfter_default(callback, that) {
   }
   return this;
 }
-
-// node_modules/d3-hierarchy/src/hierarchy/find.js
-function find_default(callback, that) {
+function node_find(callback, that) {
   let index2 = -1;
   for (const node of this) {
     if (callback.call(that, node, ++index2, this)) {
@@ -3933,27 +3828,21 @@ function find_default(callback, that) {
     }
   }
 }
-
-// node_modules/d3-hierarchy/src/hierarchy/sum.js
-function sum_default(value) {
+function node_sum(value) {
   return this.eachAfter(function(node) {
     var sum = +value(node.data) || 0, children2 = node.children, i = children2 && children2.length;
     while (--i >= 0) sum += children2[i].value;
     node.value = sum;
   });
 }
-
-// node_modules/d3-hierarchy/src/hierarchy/sort.js
-function sort_default2(compare) {
+function node_sort(compare) {
   return this.eachBefore(function(node) {
     if (node.children) {
       node.children.sort(compare);
     }
   });
 }
-
-// node_modules/d3-hierarchy/src/hierarchy/path.js
-function path_default(end) {
+function node_path(end) {
   var start2 = this, ancestor = leastCommonAncestor(start2, end), nodes = [start2];
   while (start2 !== ancestor) {
     start2 = start2.parent;
@@ -3978,23 +3867,17 @@ function leastCommonAncestor(a2, b) {
   }
   return c2;
 }
-
-// node_modules/d3-hierarchy/src/hierarchy/ancestors.js
-function ancestors_default() {
+function node_ancestors() {
   var node = this, nodes = [node];
   while (node = node.parent) {
     nodes.push(node);
   }
   return nodes;
 }
-
-// node_modules/d3-hierarchy/src/hierarchy/descendants.js
-function descendants_default() {
+function node_descendants() {
   return Array.from(this);
 }
-
-// node_modules/d3-hierarchy/src/hierarchy/leaves.js
-function leaves_default() {
+function node_leaves() {
   var leaves = [];
   this.eachBefore(function(node) {
     if (!node.children) {
@@ -4003,9 +3886,7 @@ function leaves_default() {
   });
   return leaves;
 }
-
-// node_modules/d3-hierarchy/src/hierarchy/links.js
-function links_default() {
+function node_links() {
   var root2 = this, links = [];
   root2.each(function(node) {
     if (node !== root2) {
@@ -4014,9 +3895,7 @@ function links_default() {
   });
   return links;
 }
-
-// node_modules/d3-hierarchy/src/hierarchy/iterator.js
-function* iterator_default2() {
+function* node_iterator() {
   var node = this, current, next = [node], children2, i, n;
   do {
     current = next.reverse(), next = [];
@@ -4030,8 +3909,6 @@ function* iterator_default2() {
     }
   } while (next.length);
 }
-
-// node_modules/d3-hierarchy/src/hierarchy/index.js
 function hierarchy(data, children2) {
   if (data instanceof Map) {
     data = [void 0, data];
@@ -4039,12 +3916,12 @@ function hierarchy(data, children2) {
   } else if (children2 === void 0) {
     children2 = objectChildren;
   }
-  var root2 = new Node(data), node, nodes = [root2], child, childs, i, n;
+  var root2 = new Node$1(data), node, nodes = [root2], child, childs, i, n;
   while (node = nodes.pop()) {
     if ((childs = children2(node.data)) && (n = (childs = Array.from(childs)).length)) {
       node.children = childs;
       for (i = n - 1; i >= 0; --i) {
-        nodes.push(child = childs[i] = new Node(childs[i]));
+        nodes.push(child = childs[i] = new Node$1(childs[i]));
         child.parent = node;
         child.depth = node.depth + 1;
       }
@@ -4071,30 +3948,35 @@ function computeHeight(node) {
     node.height = height;
   while ((node = node.parent) && node.height < ++height);
 }
-function Node(data) {
+function Node$1(data) {
   this.data = data;
   this.depth = this.height = 0;
   this.parent = null;
 }
-Node.prototype = hierarchy.prototype = {
-  constructor: Node,
-  count: count_default,
-  each: each_default2,
-  eachAfter: eachAfter_default,
-  eachBefore: eachBefore_default,
-  find: find_default,
-  sum: sum_default,
-  sort: sort_default2,
-  path: path_default,
-  ancestors: ancestors_default,
-  descendants: descendants_default,
-  leaves: leaves_default,
-  links: links_default,
+Node$1.prototype = hierarchy.prototype = {
+  constructor: Node$1,
+  count: node_count,
+  each: node_each,
+  eachAfter: node_eachAfter,
+  eachBefore: node_eachBefore,
+  find: node_find,
+  sum: node_sum,
+  sort: node_sort,
+  path: node_path,
+  ancestors: node_ancestors,
+  descendants: node_descendants,
+  leaves: node_leaves,
+  links: node_links,
   copy: node_copy,
-  [Symbol.iterator]: iterator_default2
+  [Symbol.iterator]: node_iterator
 };
-
-// node_modules/d3-hierarchy/src/tree.js
+function treemapDice(parent, x0, y0, x1, y1) {
+  var nodes = parent.children, node, i = -1, n = nodes.length, k = parent.value && (x1 - x0) / parent.value;
+  while (++i < n) {
+    node = nodes[i], node.y0 = y0, node.y1 = y1;
+    node.x0 = x0, node.x1 = x0 += node.value * k;
+  }
+}
 function defaultSeparation(a2, b) {
   return a2.parent === b.parent ? 1 : 2;
 }
@@ -4139,9 +4021,9 @@ function TreeNode(node, i) {
   this.t = null;
   this.i = i;
 }
-TreeNode.prototype = Object.create(Node.prototype);
+TreeNode.prototype = Object.create(Node$1.prototype);
 function treeRoot(root2) {
-  var tree = new TreeNode(root2, 0), node, nodes = [tree], child, children2, i, n;
+  var tree2 = new TreeNode(root2, 0), node, nodes = [tree2], child, children2, i, n;
   while (node = nodes.pop()) {
     if (children2 = node._.children) {
       node.children = new Array(n = children2.length);
@@ -4151,12 +4033,12 @@ function treeRoot(root2) {
       }
     }
   }
-  (tree.parent = new TreeNode(null, 0)).children = [tree];
-  return tree;
+  (tree2.parent = new TreeNode(null, 0)).children = [tree2];
+  return tree2;
 }
-function tree_default() {
+function tree() {
   var separation = defaultSeparation, dx = 1, dy = 1, nodeSize = null;
-  function tree(root2) {
+  function tree2(root2) {
     var t = treeRoot(root2);
     t.eachAfter(firstWalk), t.parent.m = -t.z;
     t.eachBefore(secondWalk);
@@ -4230,36 +4112,104 @@ function tree_default() {
     node.x *= dx;
     node.y = node.depth * dy;
   }
-  tree.separation = function(x3) {
-    return arguments.length ? (separation = x3, tree) : separation;
+  tree2.separation = function(x2) {
+    return arguments.length ? (separation = x2, tree2) : separation;
   };
-  tree.size = function(x3) {
-    return arguments.length ? (nodeSize = false, dx = +x3[0], dy = +x3[1], tree) : nodeSize ? null : [dx, dy];
+  tree2.size = function(x2) {
+    return arguments.length ? (nodeSize = false, dx = +x2[0], dy = +x2[1], tree2) : nodeSize ? null : [dx, dy];
   };
-  tree.nodeSize = function(x3) {
-    return arguments.length ? (nodeSize = true, dx = +x3[0], dy = +x3[1], tree) : nodeSize ? [dx, dy] : null;
+  tree2.nodeSize = function(x2) {
+    return arguments.length ? (nodeSize = true, dx = +x2[0], dy = +x2[1], tree2) : nodeSize ? [dx, dy] : null;
   };
-  return tree;
+  return tree2;
 }
+function treemapSlice(parent, x0, y0, x1, y1) {
+  var nodes = parent.children, node, i = -1, n = nodes.length, k = parent.value && (y1 - y0) / parent.value;
+  while (++i < n) {
+    node = nodes[i], node.x0 = x0, node.x1 = x1;
+    node.y0 = y0, node.y1 = y0 += node.value * k;
+  }
+}
+var phi = (1 + Math.sqrt(5)) / 2;
+function squarifyRatio(ratio, parent, x0, y0, x1, y1) {
+  var rows = [], nodes = parent.children, row, nodeValue, i0 = 0, i1 = 0, n = nodes.length, dx, dy, value = parent.value, sumValue, minValue, maxValue, newRatio, minRatio, alpha, beta;
+  while (i0 < n) {
+    dx = x1 - x0, dy = y1 - y0;
+    do
+      sumValue = nodes[i1++].value;
+    while (!sumValue && i1 < n);
+    minValue = maxValue = sumValue;
+    alpha = Math.max(dy / dx, dx / dy) / (value * ratio);
+    beta = sumValue * sumValue * alpha;
+    minRatio = Math.max(maxValue / beta, beta / minValue);
+    for (; i1 < n; ++i1) {
+      sumValue += nodeValue = nodes[i1].value;
+      if (nodeValue < minValue) minValue = nodeValue;
+      if (nodeValue > maxValue) maxValue = nodeValue;
+      beta = sumValue * sumValue * alpha;
+      newRatio = Math.max(maxValue / beta, beta / minValue);
+      if (newRatio > minRatio) {
+        sumValue -= nodeValue;
+        break;
+      }
+      minRatio = newRatio;
+    }
+    rows.push(row = { value: sumValue, dice: dx < dy, children: nodes.slice(i0, i1) });
+    if (row.dice) treemapDice(row, x0, y0, x1, value ? y0 += dy * sumValue / value : y1);
+    else treemapSlice(row, x0, y0, value ? x0 += dx * sumValue / value : x1, y1);
+    value -= sumValue, i0 = i1;
+  }
+  return rows;
+}
+var squarify = (function custom10(ratio) {
+  function squarify2(parent, x0, y0, x1, y1) {
+    squarifyRatio(ratio, parent, x0, y0, x1, y1);
+  }
+  squarify2.ratio = function(x2) {
+    return custom10((x2 = +x2) > 1 ? x2 : 1);
+  };
+  return squarify2;
+})(phi);
+var resquarify = (function custom11(ratio) {
+  function resquarify2(parent, x0, y0, x1, y1) {
+    if ((rows = parent._squarify) && rows.ratio === ratio) {
+      var rows, row, nodes, i, j = -1, n, m2 = rows.length, value = parent.value;
+      while (++j < m2) {
+        row = rows[j], nodes = row.children;
+        for (i = row.value = 0, n = nodes.length; i < n; ++i) row.value += nodes[i].value;
+        if (row.dice) treemapDice(row, x0, y0, x1, value ? y0 += (y1 - y0) * row.value / value : y1);
+        else treemapSlice(row, x0, y0, value ? x0 += (x1 - x0) * row.value / value : x1, y1);
+        value -= row.value;
+      }
+    } else {
+      parent._squarify = rows = squarifyRatio(ratio, parent, x0, y0, x1, y1);
+      rows.ratio = ratio;
+    }
+  }
+  resquarify2.ratio = function(x2) {
+    return custom11((x2 = +x2) > 1 ? x2 : 1);
+  };
+  return resquarify2;
+})(phi);
 
 // src/ha-zigbee-mesh-map.js
 var d3 = {
-  select: select_default2,
+  select,
   zoom: zoom_default,
   zoomIdentity: identity2,
   zoomTransform: transform,
-  drag: drag_default,
-  forceSimulation: simulation_default,
-  forceLink: link_default,
-  forceManyBody: manyBody_default,
-  forceCenter: center_default,
-  forceCollide: collide_default,
-  forceX: x_default,
-  forceY: y_default,
+  drag,
+  forceSimulation: simulation,
+  forceLink: link,
+  forceManyBody: manyBody,
+  forceCenter: center,
+  forceCollide: collide,
+  forceX: x,
+  forceY: y,
   hierarchy,
-  tree: tree_default
+  tree
 };
-var CARD_VERSION = "1.6.0";
+var CARD_VERSION = "1.6.1";
 var DEFAULTS = {
   view_mode: "force",
   show_lqi_labels: true,
@@ -4415,11 +4365,11 @@ var _ZigbeeMeshMapCard = class _ZigbeeMeshMapCard extends HTMLElement {
       return {};
     }
   }
-  _saveNodePosition(id2, x3, y3) {
+  _saveNodePosition(id2, x2, y2) {
     try {
       const key = this._positionsStorageKey();
       const positions = this._loadSavedPositions();
-      positions[id2] = { x: x3, y: y3 };
+      positions[id2] = { x: x2, y: y2 };
       localStorage.setItem(key, JSON.stringify(positions));
     } catch (err) {
     }
@@ -5413,7 +5363,7 @@ var _ZigbeeMeshMapCard = class _ZigbeeMeshMapCard extends HTMLElement {
         const key = [l.source, l.target].sort().join("-");
         hierLinkLookup.set(key, l);
       }
-      const link = container.append("g").selectAll("path").data(treeLinks).join("path").attr("fill", "none").attr("d", (d) => {
+      const link2 = container.append("g").selectAll("path").data(treeLinks).join("path").attr("fill", "none").attr("d", (d) => {
         const s = toCartesian(d.source);
         const t = toCartesian(d.target);
         return `M${s.x},${s.y} C${(s.x + t.x) / 2},${s.y} ${(s.x + t.x) / 2},${t.y} ${t.x},${t.y}`;
@@ -5444,13 +5394,13 @@ var _ZigbeeMeshMapCard = class _ZigbeeMeshMapCard extends HTMLElement {
       const applyHighlightSet = (matchIds) => {
         const connected = connectedIdsMulti(matchIds);
         node.transition().duration(200).attr("fill-opacity", (d) => connected.has(d.data.id) ? 1 : dimOpacity).attr("stroke", (d) => matchIds.has(d.data.id) ? highlightColor : outlineColor).attr("stroke-opacity", (d) => matchIds.has(d.data.id) ? 1 : connected.has(d.data.id) ? 1 : dimOpacity).attr("stroke-width", (d) => matchIds.has(d.data.id) ? 2.5 : 1);
-        link.transition().duration(200).attr("stroke-opacity", (d) => radialLinkTouches(d, matchIds) ? 1 : dimOpacity);
+        link2.transition().duration(200).attr("stroke-opacity", (d) => radialLinkTouches(d, matchIds) ? 1 : dimOpacity);
         if (text) text.transition().duration(200).attr("fill-opacity", (d) => connected.has(d.data.id) ? 1 : dimOpacity).attr("stroke-opacity", (d) => connected.has(d.data.id) ? 1 : dimOpacity);
         if (linkLabels) linkLabels.transition().duration(200).attr("fill-opacity", (d) => radialLinkTouches(d, matchIds) ? 1 : dimOpacity).attr("stroke-opacity", (d) => radialLinkTouches(d, matchIds) ? 1 : dimOpacity);
       };
       const resetHighlight = () => {
         node.transition().duration(200).attr("fill-opacity", 1).attr("stroke", outlineColor).attr("stroke-opacity", 1).attr("stroke-width", 1);
-        link.transition().duration(200).attr("stroke-opacity", (d) => {
+        link2.transition().duration(200).attr("stroke-opacity", (d) => {
           if (!d._linkData) return linkStyle.route_opacity;
           return minLqiMode === "dim" && isWeak(d._linkData) ? linkStyle.dim_opacity : tierProp(d._linkData, "opacity");
         });
@@ -5465,7 +5415,7 @@ var _ZigbeeMeshMapCard = class _ZigbeeMeshMapCard extends HTMLElement {
       };
       const dimAll = () => {
         node.transition().duration(200).attr("fill-opacity", dimOpacity).attr("stroke-opacity", dimOpacity);
-        link.transition().duration(200).attr("stroke-opacity", dimOpacity);
+        link2.transition().duration(200).attr("stroke-opacity", dimOpacity);
         if (text) text.transition().duration(200).attr("fill-opacity", dimOpacity).attr("stroke-opacity", dimOpacity);
         if (linkLabels) linkLabels.transition().duration(200).attr("fill-opacity", dimOpacity).attr("stroke-opacity", dimOpacity);
       };
@@ -5538,7 +5488,7 @@ var _ZigbeeMeshMapCard = class _ZigbeeMeshMapCard extends HTMLElement {
         saveAllPositions();
         hasDragged = false;
       });
-      const link = container.append("g").selectAll("line").data(links).join("line").attr("stroke", (d) => this._lqiColor(effectiveLqi(d))).attr("stroke-width", (d) => minLqiMode === "dim" && isWeak(d) ? linkStyle.dim_width : tierProp(d, "width")).attr("stroke-opacity", (d) => minLqiMode === "dim" && isWeak(d) ? linkStyle.dim_opacity : tierProp(d, "opacity")).attr("stroke-dasharray", (d) => tierProp(d, "dash") || null);
+      const link2 = container.append("g").selectAll("line").data(links).join("line").attr("stroke", (d) => this._lqiColor(effectiveLqi(d))).attr("stroke-width", (d) => minLqiMode === "dim" && isWeak(d) ? linkStyle.dim_width : tierProp(d, "width")).attr("stroke-opacity", (d) => minLqiMode === "dim" && isWeak(d) ? linkStyle.dim_opacity : tierProp(d, "opacity")).attr("stroke-dasharray", (d) => tierProp(d, "dash") || null);
       const node = container.append("g").selectAll("circle").data(nodes).join("circle").attr("r", nodeRadius).attr("fill", nodeFill).attr("stroke", outlineColor).attr("stroke-width", 1).style("cursor", this._starNodeId ? "zoom-in" : "pointer").attr("title", this._starNodeId ? "Click for \u2605 view" : null).call(
         d3.drag().on("start", (e) => {
           if (!e.active) sim.alphaTarget(0.3).restart();
@@ -5578,19 +5528,19 @@ var _ZigbeeMeshMapCard = class _ZigbeeMeshMapCard extends HTMLElement {
         ) : null;
         const isWeakNode = (id2) => weakNodeIds && weakNodeIds.has(id2) && !matchIds.has(id2);
         node.transition().duration(200).attr("fill-opacity", (d) => isWeakNode(d.id) ? linkStyle.dim_opacity : connected.has(d.id) ? 1 : dimOpacity).attr("stroke", (d) => matchIds.has(d.id) ? highlightColor : outlineColor).attr("stroke-opacity", (d) => matchIds.has(d.id) ? 1 : connected.has(d.id) ? 1 : dimOpacity).attr("stroke-width", (d) => matchIds.has(d.id) ? 2.5 : 1);
-        link.transition().duration(200).attr("stroke-opacity", (d) => weakDim(d) ? linkStyle.dim_opacity : isConnectedLinkMulti(d, matchIds) ? 1 : dimOpacity);
+        link2.transition().duration(200).attr("stroke-opacity", (d) => weakDim(d) ? linkStyle.dim_opacity : isConnectedLinkMulti(d, matchIds) ? 1 : dimOpacity);
         if (text) text.transition().duration(200).attr("fill-opacity", (d) => connected.has(d.id) ? 1 : dimOpacity).attr("stroke-opacity", (d) => connected.has(d.id) ? 1 : dimOpacity);
         if (linkLabels) linkLabels.transition().duration(200).attr("fill-opacity", (d) => weakDim(d) ? linkStyle.dim_opacity : isConnectedLinkMulti(d, matchIds) ? 1 : dimOpacity).attr("stroke-opacity", (d) => weakDim(d) ? linkStyle.dim_opacity : isConnectedLinkMulti(d, matchIds) ? 1 : dimOpacity);
       };
       const resetHighlight = () => {
         node.transition().duration(200).attr("fill-opacity", 1).attr("stroke", outlineColor).attr("stroke-opacity", 1).attr("stroke-width", 1);
-        link.transition().duration(200).attr("stroke-opacity", (d) => minLqiMode === "dim" && isWeak(d) ? linkStyle.dim_opacity : tierProp(d, "opacity"));
+        link2.transition().duration(200).attr("stroke-opacity", (d) => minLqiMode === "dim" && isWeak(d) ? linkStyle.dim_opacity : tierProp(d, "opacity"));
         if (text) text.transition().duration(200).attr("fill-opacity", 1).attr("stroke-opacity", 1);
         if (linkLabels) linkLabels.transition().duration(200).attr("fill-opacity", (d) => minLqiMode === "dim" && isWeak(d) ? linkStyle.dim_opacity : tierProp(d, "opacity")).attr("stroke-opacity", (d) => minLqiMode === "dim" && isWeak(d) ? linkStyle.dim_opacity : tierProp(d, "opacity"));
       };
       const dimAll = () => {
         node.transition().duration(200).attr("fill-opacity", dimOpacity).attr("stroke-opacity", dimOpacity);
-        link.transition().duration(200).attr("stroke-opacity", dimOpacity);
+        link2.transition().duration(200).attr("stroke-opacity", dimOpacity);
         if (text) text.transition().duration(200).attr("fill-opacity", dimOpacity).attr("stroke-opacity", dimOpacity);
         if (linkLabels) linkLabels.transition().duration(200).attr("fill-opacity", dimOpacity).attr("stroke-opacity", dimOpacity);
       };
@@ -5639,7 +5589,7 @@ var _ZigbeeMeshMapCard = class _ZigbeeMeshMapCard extends HTMLElement {
         this._fitToContent = resetZoom;
       }
       sim.on("tick", () => {
-        link.each(function(d) {
+        link2.each(function(d) {
           this.setAttribute("x1", d.source.x);
           this.setAttribute("y1", d.source.y);
           this.setAttribute("x2", d.target.x);

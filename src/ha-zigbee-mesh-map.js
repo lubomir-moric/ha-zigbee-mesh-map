@@ -11,7 +11,7 @@ const d3 = {
     hierarchy, tree,
 };
 
-const CARD_VERSION = "1.6.0";
+const CARD_VERSION = "1.6.1";
 
 const DEFAULTS = {
     view_mode: "force",
