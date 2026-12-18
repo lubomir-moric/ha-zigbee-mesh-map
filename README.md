@@ -317,6 +317,25 @@ At the top of each block in the configuration file, you will find an explicit `=
 - Add `debug: true` to your card config to enable verbose console output (dropped links, etc.)
 - Open browser Developer Tools → Console to see the messages
 
+## 🔒 Security
+
+The card is a single self-contained file. Its only dependency (d3) is bundled into it at build time, so it makes **no external requests** when it loads and works on local-only Home Assistant setups. Dependency versions are pinned in `package-lock.json`. To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+## 👩‍💻 Development
+
+The card source is in `src/ha-zigbee-mesh-map.js`. The file in the repository root, `ha-zigbee-mesh-map.js`, is **generated** by [esbuild](https://esbuild.github.io/) — it is the file HACS installs. Do not edit it by hand.
+
+```bash
+npm ci            # once, after cloning
+npm run build     # bundle src/ + d3 into ./ha-zigbee-mesh-map.js
+```
+
+Commit the rebuilt `ha-zigbee-mesh-map.js` together with your changes to `src/`. CI rebuilds on every push and fails if the committed bundle is out of date.
+
+To test in your own Home Assistant, copy the built file over the card's resource, for example with Chrome DevTools → Sources → Overrides.
+
+When releasing, bump the version in both `CARD_VERSION` (in `src/`) and `package.json`, rebuild, commit, and tag.
+
 ## 📄 License
 
 MIT

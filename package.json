@@ -1,0 +1,20 @@
+{
+  "name": "ha-zigbee-mesh-map",
+  "version": "1.6.0",
+  "private": true,
+  "description": "Zigbee Mesh Map Card for Home Assistant",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/ha-zigbee-mesh-map.js --bundle --format=esm --target=es2020 --legal-comments=none --outfile=ha-zigbee-mesh-map.js"
+  },
+  "dependencies": {
+    "d3-drag": "3.0.0",
+    "d3-force": "3.0.0",
+    "d3-hierarchy": "3.1.2",
+    "d3-selection": "3.0.0",
+    "d3-zoom": "3.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0"
+  }
+}

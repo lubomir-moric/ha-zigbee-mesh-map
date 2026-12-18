@@ -1,0 +1,26 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node node_modules/esbuild/install.js
+      - run: npm run build
+      - name: Ensure committed bundle is up to date
+        run: git diff --exit-code ha-zigbee-mesh-map.js
+      - name: Ensure bundle makes no runtime imports from URLs
+        run: "! grep -E \"from ?[\\\"']https?://|import ?\\(?[\\\"']https?://\" ha-zigbee-mesh-map.js"
